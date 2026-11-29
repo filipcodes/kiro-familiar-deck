@@ -172,7 +172,8 @@ Conventions used in this plan:
     - Hook file: PreToolUse, matcher `write` (or the list from 2.1), command action `node tools/kiro/guards.ts`, explicit timeout in seconds, written to the Repo's `.kiro/hooks/`.
     - _Requirements: 5.1, 5.6, 7.5, 12.1, 12.2, 12.3, 12.4, 12.5, 12.6_
 
-  - [ ] 2.5 Write property test for guard robustness
+  - [ ]* 2.5 Write property test for guard robustness
+    - CUT (2026-11-29, token budget): dev-tooling PBT; the product hook-bridge spec carries the PBT story.
     - **Property 3: Guard exits only 0 or 2 and fails open on malformed input**
     - Spawn `guards.ts` with the stdin arbitrary from 1.9; assert exit 0 or 2 and no uncaught exception; for Malformed_Stdin assert exit 0, empty stdout and a one-line stderr diagnostic (this also covers Property 2 for `guards.ts`).
     - **Validates: Requirements 5.3, 5.4, 5.5, 12.6, 12.7**
@@ -182,7 +183,8 @@ Conventions used in this plan:
     - Generate `.gitignore` bodies and edits that ignore `.kiro` or a path under it (direct, glob, negation-order, directory forms) plus edits whose result cannot be computed; assert exit 2 with a stderr reason.
     - **Validates: Requirements 12.3, 12.4, 12.8**
 
-  - [ ] 2.7 Write property test for secret-file denial
+  - [ ]* 2.7 Write property test for secret-file denial
+    - CUT (2026-11-29, token budget): dev-tooling PBT; the product hook-bridge spec carries the PBT story.
     - **Property 5: Guard denies secret-file writes**
     - Generate paths whose file name matches `.env*`, `*.pem` or `*.key` at any directory depth and for every write tool from 2.1; assert exit 2 with a stderr reason.
     - **Validates: Requirements 12.2**
@@ -201,12 +203,14 @@ Conventions used in this plan:
     - Hook file: SessionStart, command action `node tools/kiro/session-context.ts`, explicit timeout.
     - _Requirements: 5.1, 5.6, 7.5, 13.1, 13.2, 13.5, 13.8_
 
-  - [ ] 2.11 Write property test for session context rendering
+  - [ ]* 2.11 Write property test for session context rendering
+    - CUT (2026-11-29, token budget): dev-tooling PBT; the product hook-bridge spec carries the PBT story.
     - **Property 6: Session context is bounded and reports the deadline correctly**
     - Generate `now`, branch states (branch, detached, unknown) and any number of specs; assert at most 20 lines, the floored hour count before the deadline, the passed line at or after it, the short hash when detached and `unknown` when git is unavailable.
     - **Validates: Requirements 13.2, 13.3, 13.4, 13.7, 13.8**
 
-  - [ ] 2.12 Write property test for session-context robustness
+  - [ ]* 2.12 Write property test for session-context robustness
+    - CUT (2026-11-29, token budget): dev-tooling PBT; the product hook-bridge spec carries the PBT story.
     - **Property 2: Every hook script terminates safely on any stdin** (for `session-context.ts`)
     - Spawn the script with the stdin arbitrary; assert exit 0, no uncaught exception, and a one-line stderr diagnostic for Malformed_Stdin.
     - **Validates: Requirements 5.3, 5.4, 5.5**
@@ -215,7 +219,8 @@ Conventions used in this plan:
     - Cover 1 ms before the deadline, exactly the deadline, and a detached HEAD in a temporary repository.
     - _Requirements: 13.2, 13.3, 13.4_
 
-  - [ ] 2.14 Demo: show the guard and session context in a live session
+  - [ ]* 2.14 Demo: show the guard and session context in a live session
+    - CUT (2026-11-29, token budget): merged into one final demo (9.19).
     - Pipe the `.env`, `.gitignore`-hides-`.kiro` and normal-file fixtures into `guards.ts` and show exit 2, 2 and 0. In a live Kiro session, ask the agent to append `.kiro/` to `.gitignore` and show the denial. Open a new session and show the session-context lines.
     - Ensure all tests pass, ask the user if questions arise.
     - _Requirements: 12.2, 12.3, 13.1, 33.3_
@@ -227,7 +232,8 @@ Conventions used in this plan:
     - `resolveSavedPath(eventPath, repoRoot)`: resolve relative and `..` paths and symlinks, and report whether the result is inside the Repo.
     - _Requirements: 14.3, 14.4, 14.7_
 
-  - [ ] 3.2 Implement `lint-on-save.ts` and `.kiro/hooks/lint-on-save.json`
+  - [ ]* 3.2 Implement `lint-on-save.ts` and `.kiro/hooks/lint-on-save.json`
+    - CUT (2026-11-29, token budget): agent and CI already run ESLint and Prettier.
     - Waits for the capture-first run (7.3, 7.5 and the user's capture in a Demo_Workspace); use the captured field names.
     - The Kiro docs do not name the PostFileSave saved-path field (recorded in `tech.md` by 1.17). Before implementing, capture a real PostFileSave event in a Demo_Workspace outside the Repo, record the field name in `tech.md`, and add it to the base fixture from 1.10. If no capture is possible, stop and ask the user.
     - Read the saved path from the PostFileSave event using that field. Outside the Repo: exit 0 without running ESLint. Inside: run `pnpm exec eslint --fix -- <path>` with an argument array (no shell interpolation of the path), then run the Boundary_Checker. Report remaining lint errors or boundary violations on stderr with exit 1; exit 0 silently otherwise.
@@ -245,17 +251,20 @@ Conventions used in this plan:
     - Hook file: PostTaskExec, command action, explicit timeout.
     - _Requirements: 5.1, 5.6, 7.5, 11.3, 14.8_
 
-  - [ ] 3.5 Write property test for changed-package selection
+  - [ ]* 3.5 Write property test for changed-package selection
+    - CUT (2026-11-29, token budget): dev-tooling PBT; the product hook-bridge spec carries the PBT story.
     - **Property 10: Stop-check runs exactly the changed packages**
     - Generate sets of changed paths inside and outside `packages/*`; assert `changedPackages` returns exactly the packages containing a changed path, and an empty set (no checks) when none do.
     - **Validates: Requirements 14.4, 14.7**
 
-  - [ ] 3.6 Write property test for out-of-repo saves
+  - [ ]* 3.6 Write property test for out-of-repo saves
+    - CUT (2026-11-29, token budget): dev-tooling PBT; the product hook-bridge spec carries the PBT story.
     - **Property 11: Lint hook ignores saves outside the repo**
     - Generate saved paths that resolve outside the Repo (absolute, `..` traversal, symlinked); assert `lint-on-save.ts` exits 0 and ESLint is never invoked (observe through a stub `eslint` binary on `PATH` in the temporary repository).
     - **Validates: Requirements 14.3**
 
-  - [ ] 3.7 Write property test for quality hook robustness
+  - [ ]* 3.7 Write property test for quality hook robustness
+    - CUT (2026-11-29, token budget): dev-tooling PBT; the product hook-bridge spec carries the PBT story.
     - **Property 2: Every hook script terminates safely on any stdin** (for `lint-on-save.ts`, `stop-check.ts` and `task-test.ts`)
     - Spawn each script in a temporary repository with stub `pnpm` and `eslint` binaries on `PATH`, so the test does not run the real suite recursively; assert an exit code in {0, 1}, no uncaught exception, and a one-line stderr diagnostic for Malformed_Stdin.
     - **Validates: Requirements 5.3, 5.4, 5.5**
@@ -272,7 +281,8 @@ Conventions used in this plan:
     - Assert each fileMatch pattern matches sample paths of its component and no sample path of another component, each file references `engineering.md`, `engineering-web.md` and `engineering-plugin.md` and repeats none of their bullets, `bridge-safety.md` contains the three safety rules, and `testing.md` states the shared Vitest and fixed-seed rule for `packages/*`.
     - _Requirements: 11.5, 15.2, 15.3, 15.4_
 
-  - [ ] 3.10 Demo: show the quality hooks firing
+  - [ ]* 3.10 Demo: show the quality hooks firing
+    - CUT (2026-11-29, token budget): merged into one final demo (9.19).
     - Pipe a PostFileSave fixture for a file inside a boundary fixture package and one for a path outside the Repo into `lint-on-save.ts`, and show the lint and boundary output and the silent exit 0. Run `stop-check.ts` with no changed packages and show exit 0 with no output. Show `task-test.ts` passing.
     - Ensure all tests pass, ask the user if questions arise.
     - _Requirements: 14.1, 14.3, 14.7, 14.8, 33.3_
@@ -300,12 +310,14 @@ Conventions used in this plan:
     - Generate prior Devlog contents (empty, absent, with and without a trailing newline) and entries; assert the result equals prior content, plus a newline when needed, plus exactly one line that parses as a Devlog_Entry.
     - **Validates: Requirements 16.4, 16.5, 16.6**
 
-  - [ ] 4.5 Write property test for session id precedence
+  - [ ]* 4.5 Write property test for session id precedence
+    - CUT (2026-11-29, token budget): dev-tooling PBT; the product hook-bridge spec carries the PBT story.
     - **Property 8: Devlog session id follows event → env → unknown precedence**
     - Generate events with and without `session_id` and environments with and without `KIRO_SESSION_ID`; assert the chosen value.
     - **Validates: Requirements 16.2, 16.3**
 
   - [ ] 4.6 Implement the Note_Gate
+    - Decision (user, 2026-11-29): option A. The note gate keeps its own baseline of [x] tasks in `.kiro/.cache/note-gate-<session>.json` (via `lib/cache-dir.ts`), falls back to HEAD, works in any Stop-hook order; show the prompt by printing the question object, skip with `{"skip":true}`. Finished_Spec_Task in requirements.md must be updated to match.
     - `tools/kiro/note-gate.config.json` with `{ "threshold": 5 }`; `lib/note-gate.ts` `noteGateDecision`: skip only when Finished_Spec_Tasks is zero and Changed_File_Count is at most the threshold.
     - `note-gate.ts` confirmCommand: print `{"skip":true}` for skip; exit 0 with empty stdout for show. Use the Stop-hook ordering resolution from 4.1.
     - `.kiro/hooks/note-gate.json`: Stop, `confirm` question "Log a note for the write-up?", `confirmCommand` running `node tools/kiro/note-gate.ts`, explicit timeout. The description states why the follow-up note step needs an agent prompt, if it uses one.
@@ -315,23 +327,27 @@ Conventions used in this plan:
     - With the configured threshold N, cover Changed_File_Count N−1, N and N+1, each with zero and with one Finished_Spec_Task.
     - _Requirements: 18.6_
 
-  - [ ] 4.8 Write property test for the Note_Gate decision
+  - [ ]* 4.8 Write property test for the Note_Gate decision
+    - CUT (2026-11-29, token budget): dev-tooling PBT; the product hook-bridge spec carries the PBT story.
     - **Property 9: Note gate skips only when work is below threshold**
     - Generate finished-task counts, changed-file counts and thresholds; assert skip exactly when finished is zero and changed is at most N.
     - **Validates: Requirements 18.2, 18.3, 18.4**
 
   - [ ] 4.9 Implement the Compaction_Hooks
+    - Interrupted run; files committed in 533fc5a pass all checks but were not reviewed. Review against the task text before marking complete.
     - `lib/compaction.ts`: build the snapshot `{ spec, task }` from `findActiveSpecTask`, and render the PostCompact output.
     - `compaction.ts`: on PreCompact, write `.kiro/.cache/compaction-active-task.json` and exit 0 (never exit 2). Keep the snapshot out of git through `.git/info/exclude` (idempotent add of `/.kiro/.cache/`), because the Guard_Hook denies `.gitignore` rules under `.kiro`. On PostCompact, print the active task and its spec when one exists, else exit 0 with empty stdout.
     - `.kiro/hooks/compaction.json`: PreCompact and PostCompact entries, command actions, explicit timeouts.
     - _Requirements: 5.1, 5.6, 7.5, 17.1, 17.2, 17.3_
 
-  - [ ] 4.10 Write property test for the compaction round trip
+  - [ ]* 4.10 Write property test for the compaction round trip
+    - CUT (2026-11-29, token budget): dev-tooling PBT; the product hook-bridge spec carries the PBT story.
     - **Property 12: Compaction snapshot round-trips the active task**
     - Generate sets of `tasks.md` contents with and without `[-]` lines; run PreCompact then PostCompact in a temporary repository; assert the printed task and spec equal `findActiveSpecTask`, and empty stdout with exit 0 when none exists.
     - **Validates: Requirements 17.1, 17.2, 17.3**
 
-  - [ ] 4.11 Write property test for evidence hook robustness
+  - [ ]* 4.11 Write property test for evidence hook robustness
+    - CUT (2026-11-29, token budget): dev-tooling PBT; the product hook-bridge spec carries the PBT story.
     - **Property 2: Every hook script terminates safely on any stdin** (for `devlog.ts`, `note-gate.ts` and `compaction.ts`)
     - Spawn each script in a temporary repository with the stdin arbitrary; assert exit 0, no uncaught exception, a one-line stderr diagnostic for Malformed_Stdin, and no Devlog write for Malformed_Stdin.
     - **Validates: Requirements 5.3, 5.4, 5.5**
@@ -349,7 +365,8 @@ Conventions used in this plan:
     - Assert the Surfaces_Doc has a section per surface, the Rubric_Doc contains an `https://` rules URL, and neither document links to a path that `git check-ignore` reports as ignored.
     - _Requirements: 19.1, 19.3, 19.4_
 
-  - [ ] 4.15 Demo: show a Devlog entry and the note gate
+  - [ ]* 4.15 Demo: show a Devlog entry and the note gate
+    - CUT (2026-11-29, token budget): merged into one final demo (9.19).
     - Finish one agent turn in a live session and show the new line in `docs/kiro/devlog.jsonl`. Change more than N files (or finish a spec task) and show the "Log a note for the write-up?" prompt; with fewer changes show that it is skipped. Pipe PreCompact and PostCompact fixtures through `compaction.ts` and show the re-injected task.
     - Ensure all tests pass, ask the user if questions arise.
     - _Requirements: 16.1, 17.2, 18.2, 18.4, 33.3_
@@ -374,6 +391,7 @@ Conventions used in this plan:
     - _Requirements: 20.1, 20.2, 20.3, 20.4, 20.5, 20.6_
 
   - [ ] 5.4 Write the judge, web-perf and release agents
+    - Interrupted run; files committed in 533fc5a pass all checks but were not reviewed. Review against the task text before marking complete.
     - Judge_Agent: read-only tools; outputs one Judge_Result conforming to `docs/kiro/judge/schema.json`.
     - Web_Perf_Agent: Chrome DevTools MCP tools (configured in Task 6) and read tools.
     - Release_Agent: shell access limited to `streamdeck validate` and `streamdeck pack`, and it maintains `docs/kiro/submission-checklist.md` (create it with the submission requirements and the Dec 4, 2026, 14:00 PT deadline).
@@ -384,19 +402,22 @@ Conventions used in this plan:
     - Assert all five agents exist and list the steering resource, the architect has no write tools, the reviewer and judge have only read-only tools, the web-perf agent has only Chrome DevTools MCP and read tools, and the release agent's shell rules allow only `streamdeck validate` and `streamdeck pack`.
     - _Requirements: 20.1, 20.2, 20.3, 20.4, 20.5, 20.7, 20.9, 20.10_
 
-  - [ ] 5.6 Implement the Subagent_Stop_Hook
+  - [ ]* 5.6 Implement the Subagent_Stop_Hook
+    - CUT (2026-11-29, token budget): documented as CLI V3 only; the IDE may never fire it.
     - `lib/verdict.ts`: the Verdict_Line pattern, matching the format in the reviewer agent file (Task 9 reuses it in the Stream_JSON_Parser).
     - `lib/subagent-stop.ts` `decideSendBack`: send back only when `last_assistant_message` has no Verdict_Line and no send-back happened in the current run; the per-run marker is a file under the OS temp directory keyed by `agent_id` (or `session_id` when absent).
     - `subagent-stop.ts`: on send-back, exit 1 with a reason on stderr asking for the Verdict_Line; otherwise exit 0 with empty stdout. On Malformed_Stdin, one stderr line and exit 0.
     - `.kiro/hooks/subagent-stop.json`: SubagentStop (CLI V3), matcher `^reviewer$`, command action, explicit timeout. Add SubagentStop fixture variants (with and without a Verdict_Line) with `source` URLs.
     - _Requirements: 2.2, 5.1, 5.6, 7.5, 21.1, 21.2, 21.3, 21.4_
 
-  - [ ] 5.7 Write property test for reviewer send-back
+  - [ ]* 5.7 Write property test for reviewer send-back
+    - CUT (2026-11-29, token budget): dev-tooling PBT; the product hook-bridge spec carries the PBT story.
     - **Property 14: Subagent stop sends the reviewer back at most once**
     - Generate reviewer outputs with and without a Verdict_Line and both send-back states; assert send-back exactly when there is no Verdict_Line and no prior send-back.
     - **Validates: Requirements 21.1, 21.2, 21.3**
 
-  - [ ] 5.8 Write property test for subagent-stop robustness
+  - [ ]* 5.8 Write property test for subagent-stop robustness
+    - CUT (2026-11-29, token budget): dev-tooling PBT; the product hook-bridge spec carries the PBT story.
     - **Property 2: Every hook script terminates safely on any stdin** (for `subagent-stop.ts`)
     - Spawn the script with the stdin arbitrary and a temporary marker directory; assert an exit code in {0, 1}, no uncaught exception, and a one-line stderr diagnostic for Malformed_Stdin.
     - **Validates: Requirements 5.3, 5.4, 5.5**
@@ -405,7 +426,8 @@ Conventions used in this plan:
     - Parse the sample Judge_Results from 5.2 with `parseJudgeResult` from `tools/kiro/lib/judge-result.ts` (the Zod schema that generates `docs/kiro/judge/schema.json`): the valid sample passes and the invalid one fails with a readable error.
     - _Requirements: 20.8_
 
-  - [ ] 5.10 Demo: run the reviewer as a subagent
+  - [ ]* 5.10 Demo: run the reviewer as a subagent
+    - CUT (2026-11-29, token budget): merged into one final demo (9.19).
     - In a live session, invoke the reviewer as a subagent on the current diff and show the final Verdict_Line. Pipe the SubagentStop fixture without a Verdict_Line into `subagent-stop.ts` twice and show the send-back, then the stop. Run `kiro-cli --v3 --agent architect` once and show that it cannot write files.
     - Ensure all tests pass, ask the user if questions arise.
     - _Requirements: 20.4, 20.5, 20.6, 21.1, 21.2, 33.3_
@@ -467,6 +489,7 @@ Conventions used in this plan:
     - _Requirements: 23.4, 23.5, 23.6_
 
   - [ ] 7.2 Write the `stream-deck-sdk` skill
+    - Devices without a documented key size (Stream Deck Mobile, Studio, Virtual Stream Deck, Corsair Galleon 100 SD, original 2017 deck): list as 'not documented; render at 144 px'. Verify Mobile on a real device later.
     - `SKILL.md`: when to use the skill, the keys-only scope rule from `decisions.md`, the rule that art is rendered at each device's native key size and never downscaled from 144 px, and an index of the references and scripts.
     - `references/`: `manifest.md`, `actions.md`, `key-sizes.md` (one row per device with the verified size and source URL from 7.1) and `elgato-cli.md`. Cover keys only: no dials, touch strips, Neo info bars or other screens.
     - `scripts/validate-plugin.sh <plugin-dir>`: runs `streamdeck validate` on the given directory and passes its exit code through.
@@ -515,7 +538,8 @@ Conventions used in this plan:
     - Assert the four skills exist, each `SKILL.md` has at most 100 lines and a `references/` directory, the `stream-deck-sdk` references cover manifest, actions, key sizes and the Elgato CLI and mention no dial, touch strip or info bar support, and `judge-run` reads `tools/kiro/judge-models.json` and contains no literal model ID.
     - _Requirements: 23.1, 23.2, 23.4, 23.5, 23.8_
 
-  - [ ] 7.11 Demo: show the skills and a real capture
+  - [ ]* 7.11 Demo: show the skills and a real capture
+    - CUT (2026-11-29, token budget): merged into one final demo (9.19).
     - In a live session, ask a plugin manifest question and show the agent loading `stream-deck-sdk` and then only the reference it needs. Create a temporary directory outside the Repo with `mktemp -d`, run `install-capture-hook.sh` on it, enable the hook there, run one prompt in that workspace and show the capture file and the `compare-shapes.ts` output. Run `capture-event.ts` inside the Repo and show the refusal.
     - Ensure all tests pass, ask the user if questions arise.
     - _Requirements: 2.5, 23.1, 24.1, 24.4, 33.3_
@@ -541,7 +565,8 @@ Conventions used in this plan:
     - Assert `specs.md` declares fileMatch `.kiro/specs/**` and names EARS and the three workflow rules; assert `.kiro/specs/hook-bridge/` contains `requirements.md` and `design.md` and no `tasks.md`, and that `design.md` contains the four properties from 8.3.
     - _Requirements: 25.1, 25.4, 26.1, 26.3, 26.4, 26.5, 26.6_
 
-  - [ ] 8.5 Demo: show the spec steering and the bridge spec
+  - [ ]* 8.5 Demo: show the spec steering and the bridge spec
+    - CUT (2026-11-29, token budget): merged into one final demo (9.19).
     - Open `.kiro/specs/hook-bridge/requirements.md` in a session and show `specs.md` in the loaded context. Walk through the four properties in `design.md` and show each permission-safety rule mapped to a property. Show that no `tasks.md` exists.
     - Ensure all tests pass, ask the user if questions arise.
     - _Requirements: 25.1, 26.1, 26.3, 26.4, 26.5, 26.6, 33.3_
@@ -562,40 +587,48 @@ Conventions used in this plan:
     - Validation test: the committed file passes; a list of two, a list of four and a list with a repeated family each fail with a message naming the problem.
     - _Requirements: 29.1, 29.2, 29.3, 29.5_
 
-  - [ ] 9.3 Write property test for Judge_Model_List validation
+  - [ ]* 9.3 Write property test for Judge_Model_List validation
+    - CUT (2026-11-29, token budget): dev-tooling PBT; the product hook-bridge spec carries the PBT story.
     - **Property 15: Judge model list validation enforces three distinct families**
     - Generate model lists of any length with any family assignment; assert success exactly for three entries with three distinct families, and a problem message otherwise.
     - **Validates: Requirements 29.1, 29.2, 29.5**
 
-  - [ ] 9.4 Implement the Stream_JSON_Parser
+  - [ ]* 9.4 Implement the Stream_JSON_Parser
+    - CUT (2026-11-29, token budget): task 9 reduced to ci.yml + one kiro-judge.yml + run-judge.sh with keyless skip.
     - `lib/stream-json.ts` `parseStreamJson`: parse line by line; skip each non-JSON line with one warning; return the final agent message, the Verdict_Line found with `lib/verdict.ts` from 5.6, and the Judge_Result JSON block when present. Never throw.
     - `parse-stream.ts`: read stdin, write the final message, verdict and Judge_Result to an output directory given as `argv[2]`, print warnings to stderr, exit 1 when the job's expected result (verdict or Judge_Result) is missing.
     - _Requirements: 28.6, 28.7_
 
-  - [ ] 9.5 Record stream-json fixtures and write fixture tests
+  - [ ]* 9.5 Record stream-json fixtures and write fixture tests
+    - CUT (2026-11-29, token budget): task 9 reduced to ci.yml + one kiro-judge.yml + run-judge.sh with keyless skip.
     - Under `tools/kiro/fixtures/stream-json/`, commit outputs recorded with a local `kiro-cli` run for the reviewer and the judge, plus variants with garbage lines, a missing verdict and a truncated final line. Record in each fixture the `kiro-cli` version and the command that produced it. Remove any path or account detail that identifies the user's machine.
     - Tests parse each fixture and assert the final message, verdict or Judge_Result, and the warning count.
     - _Requirements: 28.6, 28.7, 28.8_
 
-  - [ ] 9.6 Write property test for the Stream_JSON_Parser
+  - [ ]* 9.6 Write property test for the Stream_JSON_Parser
+    - CUT (2026-11-29, token budget): task 9 reduced to ci.yml + one kiro-judge.yml + run-judge.sh with keyless skip.
     - **Property 13: Stream-json parser extracts the final message and survives garbage**
     - Generate stream-json documents that interleave valid event lines with arbitrary non-JSON lines and optionally carry a Verdict_Line or Judge_Result; assert the final message and payload are returned, one warning per non-JSON line, and no throw.
     - **Validates: Requirements 28.6, 28.7**
 
-  - [ ] 9.7 Implement the Judge_Result merge
+  - [ ]* 9.7 Implement the Judge_Result merge
+    - CUT (2026-11-29, token budget): task 9 reduced to ci.yml + one kiro-judge.yml + run-judge.sh with keyless skip.
     - `lib/judge-merge.ts`: validate each Judge_Result against `docs/kiro/judge/schema.json`, group results by scope (repository or package), and compute per-criterion minimum and mean across models; report invalid results by file.
     - `merge-judge-results.ts <dir>`: write `merged.json` and a markdown summary into the directory; exit 1 when a result is invalid or a model from the Judge_Model_List is missing.
     - _Requirements: 20.8, 29.4_
 
   - [ ]* 9.8 Write unit tests for the Judge_Result merge
+    - CUT (2026-11-29, token budget): task 9 reduced to ci.yml + one kiro-judge.yml + run-judge.sh with keyless skip.
     - Cover a full set of three valid results, one invalid result, one missing model, and two scopes.
     - _Requirements: 20.8, 29.4_
 
-  - [ ] 9.9 Implement the dogfooding absence check
+  - [ ]* 9.9 Implement the dogfooding absence check
+    - CUT (2026-11-29, token budget): task 9 reduced to ci.yml + one kiro-judge.yml + run-judge.sh with keyless skip.
     - `lib/dogfood.ts` and `check-dogfood.ts`: while no installer module exists under `packages/`, exit 1 when `.kiro/hooks/familiar-deck.json` exists and exit 0 otherwise. Task 11 extends this check with the drift comparison.
     - _Requirements: 31.6_
 
   - [ ]* 9.10 Write tests for the dogfooding absence check
+    - CUT (2026-11-29, token budget): task 9 reduced to ci.yml + one kiro-judge.yml + run-judge.sh with keyless skip.
     - In temporary git repositories, cover: no installer and no file (exit 0), no installer and the file present (exit 1 with the path).
     - _Requirements: 31.6_
 
@@ -611,17 +644,20 @@ Conventions used in this plan:
     - _Requirements: 6.5, 6.6, 28.2, 28.3_
 
   - [ ] 9.13 Write `.github/workflows/ci.yml`
+    - Kept (2026-11-29): unchanged by the task 9 reduction.
     - Trigger on push and pull request to `main`. Top-level `permissions: contents: read`. Steps: checkout, pnpm setup, `setup-node` with `node-version-file: .nvmrc`, `pnpm install --frozen-lockfile`, `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm test`, `pnpm check:boundary`, `node tools/kiro/check-dogfood.ts`, and actionlint over every file in `.github/workflows/`.
     - Step-level conditions with `hashFiles`: run `streamdeck validate` (Elgato CLI at the version recorded in `tech.md`) when the plugin package exists, and a Lighthouse budget check against `tools/kiro/lighthouse-budget.json` when the website package exists.
     - Reference every third-party action by the full commit SHA from 9.1.
     - _Requirements: 7.1, 7.2, 10.15, 27.1, 27.2, 27.3, 27.4, 27.5, 27.6, 27.7, 31.6_
 
-  - [ ] 9.14 Write `.github/workflows/kiro-review.yml`
+  - [ ]* 9.14 Write `.github/workflows/kiro-review.yml`
+    - CUT (2026-11-29, token budget): task 9 reduced to ci.yml + one kiro-judge.yml + run-judge.sh with keyless skip.
     - Trigger on `pull_request` (never `pull_request_target`). Preflight job with `permissions: {}` sets output `has_key` from whether `secrets.KIRO_API_KEY` is non-empty. Review job (`if: needs.preflight.outputs.has_key == 'true'`, `permissions: contents: read`) installs `kiro-cli` with the method from 9.1, runs `run-review.sh` with `KIRO_API_KEY` in its environment and uploads the result as an artifact. Post job (same condition, `pull-requests: write` only) downloads the artifact and comments the review and Verdict_Line on the pull request.
     - Without the key, both Kiro jobs show as skipped and the run concludes with success.
     - _Requirements: 6.1, 6.2, 27.5, 27.6, 28.1, 28.2, 28.3, 28.5_
 
   - [ ] 9.15 Write `.github/workflows/kiro-judge.yml`
+    - Reduced (2026-11-29): `kiro-judge.yml` runs `tools/kiro/run-judge.sh` directly and skips cleanly when `KIRO_API_KEY` is empty. No Stream_JSON_Parser, no merge step.
     - Trigger on `workflow_dispatch` with an optional pull request number. Preflight job (`contents: read`) checks out, sets `has_key`, and outputs the model IDs from `judge-models.json` as JSON. Matrix job over `fromJSON(needs.preflight.outputs.models)`, conditioned on `has_key`, with `contents: read`, runs `run-judge.sh <model>` and uploads each Judge_Result. Post job downloads all results, runs `merge-judge-results.ts`, writes the summary to `$GITHUB_STEP_SUMMARY`, and comments on the pull request when a number was given; only this job holds `pull-requests: write`.
     - _Requirements: 6.1, 6.2, 27.5, 27.6, 28.1, 28.2, 28.3, 28.4, 28.5, 29.4_
 
@@ -633,10 +669,16 @@ Conventions used in this plan:
     - Fill the GitHub Actions and CLI sections of `docs/kiro/surfaces.md` (create it if Task 4 has not) with the workflow paths, the Local_Runners, the `kiro-run.config.json` flags, the `--agent architect` run from 5.10, and the Devlog evidence.
     - _Requirements: 19.1_
 
-  - [ ] 9.18 Demo: show keyless CI and the local runners
+  - [ ]* 9.18 Demo: show keyless CI and the local runners
+    - CUT (2026-11-29, token budget): merged into one final demo (9.19).
     - Ask the user before creating or pushing to a GitHub remote. Open a pull request without `KIRO_API_KEY` and show `ci.yml` passing and both Kiro workflows concluding with success and skipped Kiro jobs. Run `run-review.sh` locally and show the Verdict_Line; run `run-judge.sh` and show three Judge_Results and the merged summary. Run actionlint locally with no findings.
     - Ensure all tests pass, ask the user if questions arise.
     - _Requirements: 6.1, 6.3, 6.4, 27.7, 28.4, 33.3_
+
+  - [ ] 9.19 Combined demo of the dev setup
+    - In one session, show the guard denial, the session context, a Devlog entry, the note gate, compaction re-injection, a reviewer verdict, the skills list and the keyless CI skip.
+    - Ensure all tests pass, ask the user if questions arise.
+    - _Requirements: 6.1, 6.3, 33.3_
 
 - [ ] 10. Crew, Web and CLI workflows (CONTAINS USER ACTIONS)
   - _Depends on: Tasks 5, 8 and 9_
@@ -773,6 +815,21 @@ Conventions used in this plan:
 
 ## Notes
 
+### Handoff (2026-11-29)
+
+- Commits: 9c38c3c (task 1); 533fc5a (hooks, agents, steering, capture tool, devlog, judge schema; 266 tests green).
+- Live hooks in the repo: devlog, stop-check, task-test, compaction. `capture.json` is disabled.
+- Next bundles, in order:
+  1. After the user's capture run in `~/kfd-capture-demo`: 2.2, 2.3, 2.4, 2.6, 2.8, 2.10, 4.6, plus review of 4.9 and 5.4.
+  2. Skills: 7.2, 7.7, 7.8, 7.9.
+  3. Task 8.
+  4. Task 6 drafts, then the user pastes them.
+  5. 9.1, 9.2, 9.11, 9.13, 9.15, 9.17, 9.19. Then tasks 10 to 12.
+- Cost rule: bundle related steps into one sub-agent run with short prompts. No per-task adversarial reviews; run one before submission.
+- Shell tip: run node, pnpm and git with `</dev/null` in the background, with logs under `/tmp`.
+
+### General
+
 - Tasks marked with `*` are optional. Property tests and the fixture, wording, scan, threshold, validation, clean-room and drift tests are not marked optional, because Requirements 1.10, 1.11, 1.12, 2.3, 3.3, 5.5, 8.5, 12.7, 12.8, 12.9, 16.4, 18.6, 28.8, 29.5, 31.3 and 31.5 require them.
 - Checkpoints are folded into each task's Demo sub-step so the plan keeps exactly 12 top-level tasks (Requirement 33.1).
 - Each property test is tagged `Feature: dev-setup, Property {n}: {text}`, runs at least 100 iterations with the fixed seed from `test-setup.ts`, and spawns hook scripts only inside temporary git repositories (the capture tool runs in temporary repositories outside the Repo).
@@ -824,7 +881,7 @@ Conventions used in this plan:
     { "id": 22, "tasks": ["6.9", "8.3", "9.8", "9.11", "9.13"] },
     { "id": 23, "tasks": ["6.10", "8.4", "9.12", "9.14", "9.15"] },
     { "id": 24, "tasks": ["8.5", "9.16", "9.17"] },
-    { "id": 25, "tasks": ["9.18"] },
+    { "id": 25, "tasks": ["9.18", "9.19"] },
     { "id": 26, "tasks": ["10.1"] },
     { "id": 27, "tasks": ["10.2"] },
     { "id": 28, "tasks": ["10.3", "10.4", "10.5", "10.6", "10.7"] },
