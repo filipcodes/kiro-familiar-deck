@@ -66,7 +66,9 @@ Facts copied from the project's preliminary research (tool pins and lint configu
 - **Compaction_Hooks**: The PreCompact Hook_File that writes a snapshot, and the PostCompact Hook_File that re-injects the Active_Spec_Task, with their Hook_Scripts.
 - **Note_Gate**: The Stop Hook_File that asks "Log a note for the write-up?", and its confirmCommand Hook_Script.
 - **Note_Threshold**: The configurable integer N used by the Note_Gate, default 5.
-- **Finished_Spec_Task**: A task whose checkbox is `[x]` now and was not `[x]` in the most recent Devlog_Entry for the same session, or in `HEAD` when no such Devlog_Entry exists.
+- **Note_Gate_Session_Id**: The session id the Note_Gate uses: the `KIRO_SESSION_ID` environment variable, else the `session_id` field of the Hook_Event on stdin, else the value `unknown` (one shared file for all sessions without an id).
+- **Note_Gate_Baseline**: The set of `[x]` task lines per spec that the Note_Gate last saw for a Note_Gate_Session_Id, stored untracked in `.kiro/.cache/note-gate-<session_id>.json` and kept out of git through `.git/info/exclude`.
+- **Finished_Spec_Task**: A spec task that is `[x]` in the working copy and was not `[x]` in the Note_Gate_Baseline for the current Note_Gate_Session_Id, or, when no Note_Gate_Baseline exists for that session, was not `[x]` in the `tasks.md` files in `HEAD`.
 - **Custom_Agent**: A file under `.kiro/agents/` that defines a Kiro custom agent.
 - **Reviewer_Agent**, **Judge_Agent**, **Architect_Agent**, **Web_Perf_Agent**, **Release_Agent**: The Custom_Agents named reviewer, judge, architect, web-perf and release.
 - **Verdict_Line**: A line in Reviewer_Agent output that matches the verdict format defined in the Reviewer_Agent file.
@@ -345,12 +347,15 @@ Facts copied from the project's preliminary research (tool pins and lint configu
 #### Acceptance Criteria
 
 1. WHEN a Stop event occurs, THE Note_Gate SHALL run its confirmCommand before showing the confirmation "Log a note for the write-up?".
-2. WHEN at least one Finished_Spec_Task exists, THE Note_Gate confirmCommand SHALL signal Kiro to show the confirmation.
-3. WHEN the Changed_File_Count is greater than the Note_Threshold, THE Note_Gate confirmCommand SHALL signal Kiro to show the confirmation.
-4. WHEN zero Finished_Spec_Tasks exist and the Changed_File_Count is less than or equal to the Note_Threshold, THE Note_Gate confirmCommand SHALL signal Kiro to skip the confirmation.
-5. THE Note_Threshold SHALL be configurable in a committed config file under `tools/kiro/`, with default value 5.
-6. THE Note_Gate tests SHALL cover Changed_File_Count values N−1, N and N+1 for the configured Note_Threshold N.
-7. THE Repo SHALL contain the manual-inclusion Steering_File `.kiro/steering/writeup-note.md` that tells the agent how to write a write-up note.
+2. WHEN at least one Finished_Spec_Task exists, THE Note_Gate confirmCommand SHALL print to stdout a question object with the same `question` and `options` as the Note_Gate's static `confirm` block and exit with exit code 0.
+3. WHEN the Changed_File_Count is greater than the Note_Threshold, THE Note_Gate confirmCommand SHALL print to stdout a question object with the same `question` and `options` as the Note_Gate's static `confirm` block and exit with exit code 0.
+4. WHEN zero Finished_Spec_Tasks exist and the Changed_File_Count is less than or equal to the Note_Threshold, THE Note_Gate confirmCommand SHALL print `{"skip":true}` to stdout and exit with exit code 0.
+5. THE Note_Gate confirmCommand SHALL determine Finished_Spec_Tasks from the working copy, the Note_Gate_Baseline and `HEAD` only, independent of the Devlog and of the order in which Stop hooks run.
+6. WHEN the Note_Gate confirmCommand runs, THE Note_Gate confirmCommand SHALL replace the Note_Gate_Baseline for the current Note_Gate_Session_Id with the `[x]` task lines in the working copy, both when the confirmation is shown and when the confirmation is skipped.
+7. IF the Note_Gate confirmCommand cannot compute a decision, THEN THE Note_Gate confirmCommand SHALL exit with a non-zero exit code, so that Kiro falls back to the static question and options as documented for a non-zero exit, a timeout or invalid JSON.
+8. THE Note_Threshold SHALL be configurable in a committed config file under `tools/kiro/`, with default value 5.
+9. THE Note_Gate tests SHALL cover Changed_File_Count values N−1, N and N+1 for the configured Note_Threshold N.
+10. THE Repo SHALL contain the manual-inclusion Steering_File `.kiro/steering/writeup-note.md` that tells the agent how to write a write-up note.
 
 ### Requirement 19: Evidence documents
 
