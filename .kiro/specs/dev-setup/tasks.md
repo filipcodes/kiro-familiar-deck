@@ -148,17 +148,19 @@ Conventions used in this plan:
 
 - [ ] 2. Guard hook and session-context hook
   - _Depends on: Task 1_
-  - [ ] 2.1 Verify the write-tool IDs for the PreToolUse matcher
+  - [x] 2.1 Verify the write-tool IDs for the PreToolUse matcher
     - From the Kiro hook documentation, confirm that the `write` category selector covers every built-in tool that creates, overwrites, appends to or edits a file, and list the tool IDs it covers.
     - For each of those tools, record the `tool_input` field names that carry the target path and the new content or edit (full write, append, string replace), because 2.3 needs them to compute the resulting `.gitignore` body.
     - Record the IDs, field names and source URLs in `tech.md`. If the category does not cover every Write_Tool_Call, stop and ask the user before falling back to an explicit ID list.
     - _Requirements: 12.1, 12.4_
 
   - [ ] 2.2 Add guard and session-start Hook_Fixture variants
+    - Waits for the capture-first run (7.3, 7.5 and the user's capture in a Demo_Workspace); use the captured field names.
     - Add PreToolUse fixtures for each write tool from 2.1: a normal file, `.env`, `.env.local`, `key.pem`, `id.key`, a `.gitignore` write that ignores `.kiro/`, one that ignores `.kiro/hooks/x.json`, a harmless `.gitignore` write, and a `.gitignore` edit whose result cannot be computed. Each fixture records its `source` URL.
     - _Requirements: 2.2, 12.9_
 
   - [ ] 2.3 Implement `lib/gitignore.ts` and `lib/guard.ts`
+    - Waits for the capture-first run (7.3, 7.5 and the user's capture in a Demo_Workspace); use the captured field names.
     - `secretBasename(path)`: true for file names matching `.env*`, `*.pem` or `*.key`.
     - `wouldIgnoreKiro(body)`: write the candidate body as the root `.gitignore` of a scratch git repository in the OS temp directory and run `git check-ignore` on `.kiro`, `.kiro/` and representative paths under `.kiro/`.
     - `resolveGitignoreBody(event)`: compute the resulting body for full writes, appends and edits using the current file content and the field names from 2.1; return `{ ok: false }` when it cannot.
@@ -189,7 +191,7 @@ Conventions used in this plan:
     - Run every fixture from 2.2 through `guards.ts` and assert the expected exit code, empty stdout on allow, and a reason on deny.
     - _Requirements: 12.2, 12.3, 12.4, 12.5, 12.9_
 
-  - [ ] 2.9 Implement `lib/session-context.ts`
+  - [x] 2.9 Implement `lib/session-context.ts`
     - `SUBMISSION_DEADLINE_MS = Date.UTC(2026, 11, 4, 22, 0, 0)`; `hoursLeft` floors the remaining hours and returns `passed` at or after the deadline.
     - `renderSessionContext`: branch name, short hash when detached, or `unknown`; hours left or "deadline passed"; Open_Task count per spec with a `tasks.md`; the reminder that "approve for me" stops PermissionRequest hooks from firing and suppresses deck testing. Cap the output at 20 lines.
     - _Requirements: 13.1, 13.2, 13.3, 13.4, 13.5, 13.6, 13.7, 13.8_
@@ -220,24 +222,25 @@ Conventions used in this plan:
 
 - [ ] 3. Quality hooks and component steering
   - _Depends on: Task 1_
-  - [ ] 3.1 Implement `lib/changed-packages.ts` and `lib/repo-path.ts`
+  - [x] 3.1 Implement `lib/changed-packages.ts` and `lib/repo-path.ts`
     - `changedPackages(paths)`: map changed paths from `lib/git.ts` to the set of `packages/<name>` directories that contain at least one of them; empty set when none.
     - `resolveSavedPath(eventPath, repoRoot)`: resolve relative and `..` paths and symlinks, and report whether the result is inside the Repo.
     - _Requirements: 14.3, 14.4, 14.7_
 
   - [ ] 3.2 Implement `lint-on-save.ts` and `.kiro/hooks/lint-on-save.json`
+    - Waits for the capture-first run (7.3, 7.5 and the user's capture in a Demo_Workspace); use the captured field names.
     - The Kiro docs do not name the PostFileSave saved-path field (recorded in `tech.md` by 1.17). Before implementing, capture a real PostFileSave event in a Demo_Workspace outside the Repo, record the field name in `tech.md`, and add it to the base fixture from 1.10. If no capture is possible, stop and ask the user.
     - Read the saved path from the PostFileSave event using that field. Outside the Repo: exit 0 without running ESLint. Inside: run `pnpm exec eslint --fix -- <path>` with an argument array (no shell interpolation of the path), then run the Boundary_Checker. Report remaining lint errors or boundary violations on stderr with exit 1; exit 0 silently otherwise.
     - Also run `pnpm exec prettier --write -- <path>` on the saved path, with an argument array, before ESLint.
     - Hook file: PostFileSave, matcher `packages/.*\.tsx?$`, command action, explicit timeout.
     - _Requirements: 5.1, 5.6, 7.5, 14.1, 14.2, 14.3, 14.9_
 
-  - [ ] 3.3 Implement `stop-check.ts` and `.kiro/hooks/stop-check.json`
+  - [x] 3.3 Implement `stop-check.ts` and `.kiro/hooks/stop-check.json`
     - For each Changed_Package and no other, run that package's `typecheck` and `test` scripts when they exist. All pass: exit 0 with empty stdout. Any failure: exit 1 with the failure output on stderr, the documented Stop-hook channel to the agent. Zero Changed_Packages: exit 0 without running any check.
     - Hook file: Stop, command action, explicit timeout.
     - _Requirements: 5.1, 5.6, 7.5, 14.4, 14.5, 14.6, 14.7_
 
-  - [ ] 3.4 Implement `task-test.ts` and `.kiro/hooks/task-test.json`
+  - [x] 3.4 Implement `task-test.ts` and `.kiro/hooks/task-test.json`
     - Run the full test suite (`pnpm test`, which runs `vitest --run` with the fixed fast-check seed). Exit 0 silently on pass; exit 1 with the failure output on stderr on failure.
     - Hook file: PostTaskExec, command action, explicit timeout.
     - _Requirements: 5.1, 5.6, 7.5, 11.3, 14.8_
@@ -257,7 +260,7 @@ Conventions used in this plan:
     - Spawn each script in a temporary repository with stub `pnpm` and `eslint` binaries on `PATH`, so the test does not run the real suite recursively; assert an exit code in {0, 1}, no uncaught exception, and a one-line stderr diagnostic for Malformed_Stdin.
     - **Validates: Requirements 5.3, 5.4, 5.5**
 
-  - [ ] 3.8 Write the component steering files
+  - [x] 3.8 Write the component steering files
     - Create `plugin.md`, `bridge-safety.md`, `website.md`, `art-engine.md` and `testing.md` under `.kiro/steering/`, each with a fileMatch pattern that matches only its component's files, only component-specific rules, and a pointer to `engineering.md`, `engineering-web.md` and `engineering-plugin.md` for engineering rules.
     - `bridge-safety.md` states the permission safety rules from `decisions.md`: fall back to Kiro's prompt on timeout or unreachable plugin, allow only on an explicit deck action, and show the user what they are approving.
     - Content to copy from `decisions.md`: keys only and native key sizes (plugin, art engine); `vitest --run` and the fixed seed (testing).
@@ -276,23 +279,23 @@ Conventions used in this plan:
 
 - [ ] 4. Evidence pipeline
   - _Depends on: Task 1_
-  - [ ] 4.1 Verify Stop-hook ordering, confirmCommand and compaction semantics
+  - [x] 4.1 Verify Stop-hook ordering, confirmCommand and compaction semantics
     - From the Kiro documentation, confirm the `confirm`/`confirmCommand` contract for Stop hooks (`{"skip": true}` skips; exit 0 with empty stdout shows the static question), the PreCompact and PostCompact exit codes and stdout handling, and whether Kiro runs several Stop hooks in a defined order.
     - Record the findings and source URLs in `tech.md`. If Stop-hook order is undefined, the Note_Gate cannot tell whether the Devlog_Hook already wrote this turn's entry; stop and ask the user how to resolve it before 4.6.
     - _Requirements: 17.1, 17.2, 18.1, 18.2, 18.4_
 
-  - [ ] 4.2 Implement `lib/devlog.ts`
+  - [x] 4.2 Implement `lib/devlog.ts`
     - `buildEntry`: `ts` as ISO 8601 UTC, `session_id` through `resolveSessionId`, `files_changed` from `lib/git.ts`, `spec_progress` per spec from `lib/tasks.ts`.
     - `appendEntry(prior, entry)`: return prior content, a newline when prior lacks a trailing one, then one JSON line and a newline; create the content when the file is absent.
     - `finishedSpecTasks`: per spec, the increase in completed count since the most recent Devlog_Entry for the same session, falling back to the `tasks.md` files in `HEAD` (`git show HEAD:<path>`) when no such entry exists.
     - _Requirements: 16.1, 16.2, 16.3, 16.5, 16.6_
 
-  - [ ] 4.3 Implement `devlog.ts` and `.kiro/hooks/devlog.json`
+  - [x] 4.3 Implement `devlog.ts` and `.kiro/hooks/devlog.json`
     - Wrapper appends exactly one Devlog_Entry to `docs/kiro/devlog.jsonl` per Stop event and exits 0; on Malformed_Stdin, one stderr line, exit 0, no write.
     - Hook file: Stop, command action, explicit timeout.
     - _Requirements: 5.1, 5.6, 7.5, 16.1, 16.5_
 
-  - [ ] 4.4 Write property test for the Devlog append invariant
+  - [x] 4.4 Write property test for the Devlog append invariant
     - **Property 7: Devlog append preserves prior content and adds one valid entry**
     - Generate prior Devlog contents (empty, absent, with and without a trailing newline) and entries; assert the result equals prior content, plus a newline when needed, plus exactly one line that parses as a Devlog_Entry.
     - **Validates: Requirements 16.4, 16.5, 16.6**
@@ -333,7 +336,7 @@ Conventions used in this plan:
     - Spawn each script in a temporary repository with the stdin arbitrary; assert exit 0, no uncaught exception, a one-line stderr diagnostic for Malformed_Stdin, and no Devlog write for Malformed_Stdin.
     - **Validates: Requirements 5.3, 5.4, 5.5**
 
-  - [ ] 4.12 Write `.kiro/steering/writeup-note.md`
+  - [x] 4.12 Write `.kiro/steering/writeup-note.md`
     - Front matter `inclusion: manual`. Tell the agent how to write a write-up note: which Kiro feature was used, the artifact path, the Devlog entry timestamp, and one or two sentences on what it changed.
     - _Requirements: 18.7_
 
@@ -353,17 +356,18 @@ Conventions used in this plan:
 
 - [ ] 5. Custom agents and subagents
   - _Depends on: Task 1_
-  - [ ] 5.1 Verify the custom agent file format
+  - [x] 5.1 Verify the custom agent file format
     - From the Kiro documentation, confirm the file location and format under `.kiro/agents/` (JSON or markdown with front matter), the `resources`, `tools` and `permissions.rules` fields, how an IDE session invokes a custom agent as a subagent, and how `kiro-cli --agent` selects one.
     - Record the findings and source URLs in `tech.md`.
     - _Requirements: 20.1, 20.2, 20.3, 20.5_
 
-  - [ ] 5.2 Write the Judge_Result schema
-    - `docs/kiro/judge/schema.json`: a JSON Schema requiring one numeric score per Kiroween 2026 judging criterion (names taken from the public rules, matching the Rubric_Doc when it exists) and a markdown `report` string.
-    - Add a JSON Schema validator (for example `ajv`) as a `tools/kiro` dev dependency and a valid and an invalid sample Judge_Result under `tools/kiro/fixtures/judge/`.
+  - [x] 5.2 Write the Judge_Result schema
+    - `tools/kiro/lib/judge-result.ts`: the Zod 4 `JudgeResultSchema` (single source of truth), its inferred `JudgeResult` type, and `parseJudgeResult(value)`, which never throws and returns a typed ok/error result. The schema requires one numeric score per Kiroween 2026 judging criterion (names taken from the public rules, matching the Rubric_Doc when it exists) and a markdown `report` string, with no transforms or refinements that JSON Schema cannot express.
+    - `docs/kiro/judge/schema.json`: generated from the Zod schema with `z.toJSONSchema()` (draft 2020-12) by `node tools/kiro/generate-judge-schema.ts` (`pnpm generate:judge-schema`), Prettier-formatted; a drift test fails when the committed file differs byte for byte from the generated one.
+    - Add `zod` as a `tools/kiro` dev dependency and a valid and an invalid sample Judge_Result under `tools/kiro/fixtures/judge/`.
     - _Requirements: 20.8_
 
-  - [ ] 5.3 Write the architect and reviewer agents
+  - [x] 5.3 Write the architect and reviewer agents
     - Architect_Agent: read tools and web search tools, zero write tools.
     - Reviewer_Agent: read-only tools, usable as a subagent and from `kiro-cli` in CI; its file defines the Verdict_Line format (for example `VERDICT: approve|request-changes`) and requires exactly one Verdict_Line at the end of each review.
     - Both list `file://.kiro/steering/**/*.md` in `resources` and declare `permissions.rules` granting only their role's tools.
@@ -398,7 +402,7 @@ Conventions used in this plan:
     - **Validates: Requirements 5.3, 5.4, 5.5**
 
   - [ ]* 5.9 Write schema conformance tests for Judge_Results
-    - Validate the sample Judge_Results from 5.2 against `docs/kiro/judge/schema.json`: the valid sample passes and the invalid one fails.
+    - Parse the sample Judge_Results from 5.2 with `parseJudgeResult` from `tools/kiro/lib/judge-result.ts` (the Zod schema that generates `docs/kiro/judge/schema.json`): the valid sample passes and the invalid one fails with a readable error.
     - _Requirements: 20.8_
 
   - [ ] 5.10 Demo: run the reviewer as a subagent
@@ -456,7 +460,7 @@ Conventions used in this plan:
 - [ ] 7. Dev skills
   - _Depends on: Task 1_
   - Each Dev_Skill keeps `SKILL.md` at 100 lines or fewer, puts detail in `references/` and puts deterministic steps in `scripts/`.
-  - [ ] 7.1 Verify the skill format and the Stream Deck facts
+  - [x] 7.1 Verify the skill format and the Stream Deck facts
     - From the Kiro documentation, confirm the skill location (`.kiro/skills/<name>/SKILL.md`), the required front matter fields, and how an agent loads `references/` and runs `scripts/`.
     - From Elgato's Stream Deck SDK documentation, confirm the plugin manifest fields that apply to keys, the action definition and key event model (`keyDown`, `keyUp`, `willAppear`, `willDisappear`, `setImage`, `setTitle`, `setState`), the native key image size in pixels for each device that has display keys (including Stream Deck Mobile), and the Elgato CLI commands (`create`, `link`, `restart`, `validate`, `pack`).
     - Record each fact with its source URL in `tech.md`. If a native key size cannot be verified from Elgato's documentation, stop and ask the user.
@@ -469,18 +473,18 @@ Conventions used in this plan:
     - The key-size table is dev reference only. Product_Code keeps its own table, because it must not import from `.kiro/` (Requirement 1.1).
     - _Requirements: 23.1, 23.2, 23.3, 23.4, 23.5_
 
-  - [ ] 7.3 Implement the Capture_Tool `tools/kiro/capture-event.ts`
+  - [x] 7.3 Implement the Capture_Tool `tools/kiro/capture-event.ts`
     - `lib/capture.ts`: `isInsideRepo(cwd, repoRoot)` on real paths (resolving `..` and symlinks), and `captureRecord(trigger, bytes, now)` returning `{ trigger, ts, stdin_base64 }` so the exact stdin bytes survive.
     - `capture-event.ts <trigger>`: derive the Repo root from the script's own location (not from the working directory). If the working directory is inside the Repo, print one refusal line to stderr, write nothing and exit 0. Otherwise write the record to a new file (`wx` flag) under `<workspace>/.capture/`, named `<ts>-<trigger>-<random>.json`. Always exit 0 with empty stdout. On Malformed_Stdin, still record the bytes and write one stderr diagnostic line.
     - The trigger name comes from `argv[2]`, which the Capture_Hook sets per entry, so malformed events are still labelled.
     - _Requirements: 2.4, 2.5, 5.3, 5.4, 24.1, 24.2_
 
-  - [ ] 7.4 Write property test for capture-tool robustness
+  - [x] 7.4 Write property test for capture-tool robustness
     - **Property 2: Every hook script terminates safely on any stdin** (for `capture-event.ts`)
     - Spawn the script with the stdin arbitrary from 1.9 and `cwd` set to a temporary git repository outside the Repo; assert exit 0, empty stdout, no uncaught exception, a one-line stderr diagnostic for Malformed_Stdin, and exactly one new capture file whose decoded bytes equal the input.
     - **Validates: Requirements 5.3, 5.4, 5.5, 24.1, 24.2**
 
-  - [ ] 7.5 Write the Capture_Hook and its installer script
+  - [x] 7.5 Write the Capture_Hook and its installer script
     - `.kiro/hooks/capture.json`: `enabled: false`, one command entry per trigger to capture (SessionStart, UserPromptSubmit, PreToolUse, PermissionRequest, PostToolUse, PostFileSave, Stop, PreCompact, PostCompact), each running `node tools/kiro/capture-event.ts <Trigger>` with an explicit timeout. In the Repo the hook stays disabled, and the tool refuses even if it is enabled.
     - `.kiro/skills/hook-contract-testing/scripts/install-capture-hook.sh <workspace>`: refuse with a non-zero exit when the target resolves inside the Repo; otherwise write `<workspace>/.kiro/hooks/capture.json` with the absolute path of the Repo's `capture-event.ts` in each command, still `enabled: false`. The user enables it in the Demo_Workspace.
     - _Requirements: 5.1, 5.6, 7.5, 24.3, 24.4_

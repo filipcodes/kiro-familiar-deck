@@ -1,0 +1,93 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Capture SessionStart",
+      "description": "Demo-only: records the raw SessionStart event in <workspace>/.capture/. Stays disabled in the Repo, and capture-event.ts refuses inside it.",
+      "trigger": "SessionStart",
+      "action": { "type": "command", "command": "node tools/kiro/capture-event.ts SessionStart" },
+      "timeout": 10,
+      "enabled": false
+    },
+    {
+      "name": "Capture UserPromptSubmit",
+      "description": "Demo-only: records the raw UserPromptSubmit event in <workspace>/.capture/. Stays disabled in the Repo, and capture-event.ts refuses inside it.",
+      "trigger": "UserPromptSubmit",
+      "action": { "type": "command", "command": "node tools/kiro/capture-event.ts UserPromptSubmit" },
+      "timeout": 10,
+      "enabled": false
+    },
+    {
+      "name": "Capture PreToolUse",
+      "description": "Demo-only: records the raw PreToolUse event in <workspace>/.capture/. No matcher, so every tool matches. Stays disabled in the Repo, and capture-event.ts refuses inside it.",
+      "trigger": "PreToolUse",
+      "action": { "type": "command", "command": "node tools/kiro/capture-event.ts PreToolUse" },
+      "timeout": 10,
+      "enabled": false
+    },
+    {
+      "name": "Capture PermissionRequest",
+      "description": "Demo-only: records the raw PermissionRequest event in <workspace>/.capture/. Prints nothing, so Kiro shows its own prompt. Stays disabled in the Repo, and capture-event.ts refuses inside it.",
+      "trigger": "PermissionRequest",
+      "action": { "type": "command", "command": "node tools/kiro/capture-event.ts PermissionRequest" },
+      "timeout": 10,
+      "enabled": false
+    },
+    {
+      "name": "Capture PostToolUse",
+      "description": "Demo-only: records the raw PostToolUse event in <workspace>/.capture/. No matcher, so every tool matches. Stays disabled in the Repo, and capture-event.ts refuses inside it.",
+      "trigger": "PostToolUse",
+      "action": { "type": "command", "command": "node tools/kiro/capture-event.ts PostToolUse" },
+      "timeout": 10,
+      "enabled": false
+    },
+    {
+      "name": "Capture PostFileSave",
+      "description": "Demo-only: records the raw PostFileSave event in <workspace>/.capture/. No matcher, so every file path matches. Stays disabled in the Repo, and capture-event.ts refuses inside it.",
+      "trigger": "PostFileSave",
+      "action": { "type": "command", "command": "node tools/kiro/capture-event.ts PostFileSave" },
+      "timeout": 10,
+      "enabled": false
+    },
+    {
+      "name": "Capture Stop",
+      "description": "Demo-only: records the raw Stop event in <workspace>/.capture/. Stays disabled in the Repo, and capture-event.ts refuses inside it.",
+      "trigger": "Stop",
+      "action": { "type": "command", "command": "node tools/kiro/capture-event.ts Stop" },
+      "timeout": 10,
+      "enabled": false
+    },
+    {
+      "name": "Capture PreCompact",
+      "description": "Demo-only: records the raw PreCompact event in <workspace>/.capture/. Exit 0, so compaction continues. Stays disabled in the Repo, and capture-event.ts refuses inside it.",
+      "trigger": "PreCompact",
+      "action": { "type": "command", "command": "node tools/kiro/capture-event.ts PreCompact" },
+      "timeout": 10,
+      "enabled": false
+    },
+    {
+      "name": "Capture PostCompact",
+      "description": "Demo-only: records the raw PostCompact event in <workspace>/.capture/. Stays disabled in the Repo, and capture-event.ts refuses inside it.",
+      "trigger": "PostCompact",
+      "action": { "type": "command", "command": "node tools/kiro/capture-event.ts PostCompact" },
+      "timeout": 10,
+      "enabled": false
+    },
+    {
+      "name": "Capture PostTaskExec",
+      "description": "Demo-only: records the raw PostTaskExec event in <workspace>/.capture/. Stays disabled in the Repo, and capture-event.ts refuses inside it.",
+      "trigger": "PostTaskExec",
+      "action": { "type": "command", "command": "node tools/kiro/capture-event.ts PostTaskExec" },
+      "timeout": 10,
+      "enabled": false
+    },
+    {
+      "name": "Capture SubagentStop",
+      "description": "Demo-only: records the raw SubagentStop event in <workspace>/.capture/. No matcher, so every sub-agent matches. Stays disabled in the Repo, and capture-event.ts refuses inside it.",
+      "trigger": "SubagentStop",
+      "action": { "type": "command", "command": "node tools/kiro/capture-event.ts SubagentStop" },
+      "timeout": 10,
+      "enabled": false
+    }
+  ]
+}

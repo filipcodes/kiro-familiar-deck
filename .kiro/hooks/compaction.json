@@ -1,0 +1,21 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "compaction-snapshot",
+      "description": "Before compaction, writes the Active_Spec_Task and its spec to .kiro/.cache/compaction-active-task.json (excluded through .git/info/exclude). Always exits 0, so it never cancels compaction.",
+      "trigger": "PreCompact",
+      "action": { "type": "command", "command": "node tools/kiro/compaction.ts pre" },
+      "timeout": 15,
+      "enabled": true
+    },
+    {
+      "name": "compaction-restore",
+      "description": "After compaction, prints the Active_Spec_Task and its spec from the snapshot (or the live tasks.md files); prints nothing when no task is in progress. Always exits 0.",
+      "trigger": "PostCompact",
+      "action": { "type": "command", "command": "node tools/kiro/compaction.ts post" },
+      "timeout": 15,
+      "enabled": true
+    }
+  ]
+}

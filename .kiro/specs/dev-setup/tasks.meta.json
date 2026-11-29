@@ -3,6 +3,14 @@
     "1.8 Write property test for the Boundary_Checker": {
       "status": "passed",
       "lastRunTimestamp": 1795965162374
+    },
+    "7.4 Write property test for capture-tool robustness": {
+      "status": "passed",
+      "lastRunTimestamp": 1795978047002
+    },
+    "4.4 Write property test for the Devlog append invariant": {
+      "status": "passed",
+      "lastRunTimestamp": 1795986774825
     }
   },
   "executionHistory": {
@@ -308,6 +316,602 @@
         "executionId": "1f7f251b-9a13-4582-b796-364042330269",
         "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
         "timestamp": 1795966248520
+      }
+    ],
+    "2.1 Verify the write-tool IDs for the PreToolUse matcher": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973662334
+      },
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973736340
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795974027504
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795976422227
+      }
+    ],
+    "2.2 Add guard and session-start Hook_Fixture variants": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973662816
+      }
+    ],
+    "2.3 Implement `lib/gitignore.ts` and `lib/guard.ts`": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973663737
+      }
+    ],
+    "2.4 Implement `guards.ts` and `.kiro/hooks/guards.json`": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973665275
+      }
+    ],
+    "2.5 Write property test for guard robustness": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973666298
+      }
+    ],
+    "2.6 Write property test for `.kiro` hiding denial": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973667213
+      }
+    ],
+    "2.7 Write property test for secret-file denial": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973668214
+      }
+    ],
+    "2.8 Write fixture-based example tests for the guard": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973669779
+      }
+    ],
+    "2.9 Implement `lib/session-context.ts`": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973670291
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795981665896
+      },
+      {
+        "executionId": "2c10da1c-c0d4-4a23-b83c-c9ca834df3e3",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795986873768
+      }
+    ],
+    "2.10 Implement `session-context.ts` and `.kiro/hooks/session-context.json`": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973671744
+      }
+    ],
+    "2.11 Write property test for session context rendering": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973672756
+      }
+    ],
+    "2.12 Write property test for session-context robustness": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973673716
+      }
+    ],
+    "2.14 Demo: show the guard and session context in a live session": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973675308
+      }
+    ],
+    "3.1 Implement `lib/changed-packages.ts` and `lib/repo-path.ts`": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973676238
+      },
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973736387
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795974027555
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795974991636
+      }
+    ],
+    "3.2 Implement `lint-on-save.ts` and `.kiro/hooks/lint-on-save.json`": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973677715
+      }
+    ],
+    "3.3 Implement `stop-check.ts` and `.kiro/hooks/stop-check.json`": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973678783
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795976435431
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795977539972
+      }
+    ],
+    "3.4 Implement `task-test.ts` and `.kiro/hooks/task-test.json`": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973679714
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795977553370
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795980785742
+      }
+    ],
+    "3.5 Write property test for changed-package selection": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973680716
+      }
+    ],
+    "3.6 Write property test for out-of-repo saves": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973681757
+      }
+    ],
+    "3.7 Write property test for quality hook robustness": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973683214
+      }
+    ],
+    "3.8 Write the component steering files": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973684286
+      },
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973737073
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795974028475
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795974991707
+      }
+    ],
+    "3.10 Demo: show the quality hooks firing": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973685733
+      }
+    ],
+    "4.1 Verify Stop-hook ordering, confirmCommand and compaction semantics": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973686779
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795977551637
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795980788609
+      }
+    ],
+    "4.2 Implement `lib/devlog.ts`": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973687716
+      },
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973738079
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795974029495
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795974991762
+      }
+    ],
+    "4.3 Implement `devlog.ts` and `.kiro/hooks/devlog.json`": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973688790
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795976434679
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795977539013
+      }
+    ],
+    "4.4 Write property test for the Devlog append invariant": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973689743
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795981678496
+      },
+      {
+        "executionId": "2c10da1c-c0d4-4a23-b83c-c9ca834df3e3",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795986873327
+      }
+    ],
+    "4.5 Write property test for session id precedence": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973691283
+      }
+    ],
+    "4.6 Implement the Note_Gate": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973692329
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795981664428
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795981678101
+      }
+    ],
+    "4.7 Write threshold example tests for the Note_Gate": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973693243
+      }
+    ],
+    "4.8 Write property test for the Note_Gate decision": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973694254
+      }
+    ],
+    "4.9 Implement the Compaction_Hooks": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973695713
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795981666843
+      }
+    ],
+    "4.10 Write property test for the compaction round trip": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973696711
+      }
+    ],
+    "4.11 Write property test for evidence hook robustness": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973697733
+      }
+    ],
+    "4.12 Write `.kiro/steering/writeup-note.md`": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973698759
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795976432802
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795977541485
+      }
+    ],
+    "4.13 Write `docs/kiro/surfaces.md` and `docs/kiro/judging-rubric.md`": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973699784
+      }
+    ],
+    "4.15 Demo: show a Devlog entry and the note gate": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973701327
+      }
+    ],
+    "5.1 Verify the custom agent file format": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973702216
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795976433199
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795977540891
+      }
+    ],
+    "5.2 Write the Judge_Result schema": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973703750
+      },
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973738399
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795974029803
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795974991824
+      }
+    ],
+    "5.3 Write the architect and reviewer agents": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973704208
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795977552672
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795980787610
+      }
+    ],
+    "5.4 Write the judge, web-perf and release agents": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973705694
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795981667836
+      }
+    ],
+    "5.6 Implement the Subagent_Stop_Hook": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973706722
+      }
+    ],
+    "5.7 Write property test for reviewer send-back": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973707728
+      }
+    ],
+    "5.8 Write property test for subagent-stop robustness": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973708719
+      }
+    ],
+    "5.10 Demo: run the reviewer as a subagent": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973709829
+      }
+    ],
+    "7.1 Verify the skill format and the Stream Deck facts": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973715232
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795981668728
+      },
+      {
+        "executionId": "2c10da1c-c0d4-4a23-b83c-c9ca834df3e3",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795986873398
+      }
+    ],
+    "7.2 Write the `stream-deck-sdk` skill": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973715276
+      }
+    ],
+    "7.3 Implement the Capture_Tool `tools/kiro/capture-event.ts`": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973715361
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795976432847
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795977538923
+      }
+    ],
+    "7.4 Write property test for capture-tool robustness": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973715406
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795977550616
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795980786620
+      }
+    ],
+    "7.5 Write the Capture_Hook and its installer script": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973715734
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795977550108
+      },
+      {
+        "executionId": "afad9bc5-36fd-4c3a-9277-e0e793d04ab1",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795980785784
+      }
+    ],
+    "7.7 Write the `hook-contract-testing` skill": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973716994
+      }
+    ],
+    "7.8 Write the `kiro-writeup` skill": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973717804
+      }
+    ],
+    "7.9 Write the `judge-run` skill": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973718718
+      }
+    ],
+    "7.11 Demo: show the skills and a real capture": [
+      {
+        "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795973719427
       }
     ]
   }

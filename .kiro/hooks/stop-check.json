@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Stop check",
+      "description": "Runs the typecheck and test scripts of each changed packages/* package; a failure exits 1 and sends the output to the agent.",
+      "trigger": "Stop",
+      "action": { "type": "command", "command": "node tools/kiro/stop-check.ts" },
+      "timeout": 300,
+      "enabled": true
+    }
+  ]
+}

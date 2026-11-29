@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "devlog",
+      "description": "Appends one Devlog_Entry (session, changed files, spec progress) to docs/kiro/devlog.jsonl per agent turn. Always exits 0.",
+      "trigger": "Stop",
+      "action": { "type": "command", "command": "node tools/kiro/devlog.ts" },
+      "timeout": 20,
+      "enabled": true
+    }
+  ]
+}

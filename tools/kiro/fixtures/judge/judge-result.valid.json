@@ -1,0 +1,12 @@
+{
+  "model": "example-model-a",
+  "scope": "packages/plugin",
+  "scores": {
+    "potential_impact": 7,
+    "technological_implementation": 8.5,
+    "design": 6,
+    "innovation_idea": 9,
+    "presentation": 5
+  },
+  "report": "## Potential Impact\n\nSolves a real problem for Kiro users with a Stream Deck.\n\n## To fix\n\n- Record the demo video.\n"
+}

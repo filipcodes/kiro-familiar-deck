@@ -1,0 +1,69 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "model": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Model id of the Judge_Agent run, as listed in tools/kiro/judge-models.json."
+    },
+    "scope": {
+      "type": "string",
+      "pattern": "^(?:repository|packages\\/[a-z0-9][a-z0-9-]*)$",
+      "description": "What was judged: the whole repository, or one package as packages/<name>."
+    },
+    "scores": {
+      "type": "object",
+      "properties": {
+        "potential_impact": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Potential Impact (20% of the score), 0 to 10 points."
+        },
+        "technological_implementation": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Technological Implementation (20% of the score), 0 to 10 points."
+        },
+        "design": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Design (20% of the score), 0 to 10 points."
+        },
+        "innovation_idea": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Innovation/Idea (20% of the score), 0 to 10 points."
+        },
+        "presentation": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 10,
+          "description": "Presentation (20% of the score), 0 to 10 points."
+        }
+      },
+      "required": [
+        "potential_impact",
+        "technological_implementation",
+        "design",
+        "innovation_idea",
+        "presentation"
+      ],
+      "additionalProperties": false,
+      "description": "One score per Kiroween 2026 judging criterion; the five are equally weighted."
+    },
+    "report": {
+      "type": "string",
+      "minLength": 1,
+      "description": "Markdown report that justifies each score and lists what to fix before submission."
+    }
+  },
+  "required": ["model", "scope", "scores", "report"],
+  "additionalProperties": false,
+  "title": "Judge_Result",
+  "description": "Output of one Judge_Agent run: one score per Kiroween 2026 Stage Two judging criterion plus a markdown report. Criteria, names and points follow section 6 \"Judges & Criteria\" of the public rules at https://kiroween.devpost.com/rules (checked 2026-11-29). Generated from tools/kiro/lib/judge-result.ts; do not edit by hand."
+}

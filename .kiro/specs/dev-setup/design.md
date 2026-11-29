@@ -92,7 +92,7 @@ kiro-familiar-deck/
 │  ├─ surfaces.md               # Kiro surface -> artifact + evidence map
 │  ├─ judging-rubric.md         # Kiroween criteria summary + rules URL
 │  ├─ writeup.md                # write-up answers
-│  └─ judge/schema.json         # Judge_Result JSON schema
+│  └─ judge/schema.json         # Judge_Result JSON schema, generated from lib/judge-result.ts
 ├─ tools/kiro/
 │  ├─ tsconfig.json             # erasableSyntaxOnly; allowImportingTsExtensions
 │  ├─ package.json              # dev deps: vitest, @fast-check/vitest, fast-check
@@ -394,7 +394,9 @@ validated before use.
 **Devlog_Entry (JSONL line)** — `{ ts, session_id, files_changed[], spec_progress{} }` as above.
 
 **Judge_Result** — JSON conforming to `docs/kiro/judge/schema.json`: one numeric score per judging
-criterion plus a markdown `report` string.
+criterion plus a markdown `report` string. The Zod 4 `JudgeResultSchema` in `tools/kiro/lib/judge-result.ts`
+is the single source of truth; `schema.json` is generated from it with `z.toJSONSchema()` (draft
+2020-12) by `tools/kiro/generate-judge-schema.ts`, and `parseJudgeResult` validates results in code.
 
 **judge-models.json** — `{ "models": [ { "id": string, "family": string } x3 ] }`.
 

@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "Task test",
+      "description": "Runs the full test suite (pnpm test, vitest --run with the fixed fast-check seed) after each spec task; a failure exits 1 and sends the output to the agent.",
+      "trigger": "PostTaskExec",
+      "action": { "type": "command", "command": "node tools/kiro/task-test.ts" },
+      "timeout": 600,
+      "enabled": true
+    }
+  ]
+}

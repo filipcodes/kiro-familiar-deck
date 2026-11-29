@@ -14,7 +14,8 @@
     "format": "prettier --write .",
     "format:check": "prettier --check .",
     "test": "pnpm --recursive --if-present test",
-    "check:boundary": "node tools/kiro/check-boundary.ts"
+    "check:boundary": "node tools/kiro/check-boundary.ts",
+    "generate:judge-schema": "node tools/kiro/generate-judge-schema.ts"
   },
   "devDependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",

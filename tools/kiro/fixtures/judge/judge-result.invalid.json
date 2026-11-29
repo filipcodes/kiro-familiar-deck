@@ -1,0 +1,11 @@
+{
+  "model": "example-model-a",
+  "scope": "repository",
+  "scores": {
+    "potential_impact": 7,
+    "technological_implementation": 11,
+    "design": "8",
+    "innovation_idea": 9
+  },
+  "report": "## Potential Impact\n\nScores are out of range, mistyped or missing.\n"
+}
