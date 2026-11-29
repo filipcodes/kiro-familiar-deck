@@ -1,0 +1,9 @@
+{
+  "source": "https://kiro.dev/docs/hooks/",
+  "note": "The page says a PostFileSave command hook receives the saved file path and session context on STDIN, but no Kiro page names the field that carries the path. Only the common fields documented at https://kiro.dev/docs/hooks/types/ are recorded here. The saved-path field is undocumented.",
+  "event": {
+    "hook_event_name": "PostFileSave",
+    "cwd": "/tmp/kiro-fixture-workspace",
+    "session_id": "test-session-0001"
+  }
+}

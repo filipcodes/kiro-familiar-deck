@@ -1,0 +1,26 @@
+{
+  "name": "@fixture/app",
+  "private": true,
+  "type": "module",
+  "main": "../../tools/kiro/lib/boundary.ts",
+  "bin": {
+    "familiar-dev": "../../TOOLS/kiro/check-boundary.ts"
+  },
+  "files": ["src", "../../.kiro/steering"],
+  "imports": {
+    "#dev": "@kiro-familiar-deck/tools-kiro/lib/run-hook.ts"
+  },
+  "exports": {
+    ".": "./src/index.ts",
+    "./dev": "./../../tools/kiro/lib/tasks.ts"
+  },
+  "scripts": {
+    "build": "tsc -p .",
+    "pretest": "node ../../tools/kiro/check-boundary.ts",
+    "clean": "rm -rf /Library/Caches/familiar",
+    "where": "echo /Users/someone/kiro-familiar-deck"
+  },
+  "dependencies": {
+    "abs-dep": "file:/Users/someone/lib"
+  }
+}

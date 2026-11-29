@@ -1,0 +1,11 @@
+{
+  "source": "https://kiro.dev/docs/hooks/types/",
+  "note": "The page documents summary (up to 3,000 characters of the summary text) and summary_path (the file with the full summary) for the CLI V3 PostCompact event. It does not say whether the IDE sends them.",
+  "event": {
+    "hook_event_name": "PostCompact",
+    "cwd": "/tmp/kiro-fixture-workspace",
+    "session_id": "test-session-0001",
+    "summary": "The user asked for the base hook fixtures. The agent read the spec and started writing one fixture per trigger.",
+    "summary_path": "/tmp/kiro-fixture-workspace/compaction-summary.md"
+  }
+}

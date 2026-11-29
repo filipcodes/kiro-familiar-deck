@@ -6,6 +6,8 @@ inclusion: always
 
 Kiro Familiar Deck is a working name; do not spend time on naming. Solo project, MIT license, built for Kiroween 2026 (Costume Contest category).
 
+Engineering rules live in `engineering.md` (general), `engineering-web.md` (website) and `engineering-plugin.md` (plugin).
+
 ## Context
 
 - Kiro credits come from the hackathon. Do not plan around credit cost.
@@ -36,16 +38,6 @@ Kiro Familiar Deck is a working name; do not spend time on naming. Solo project,
   - Show the user what they are approving.
 - Configurator: a simple character builder (clothes and items) plus key layout (pick a device, minimal viable layout). No palette editing, no naming. Extend only if time allows.
 - Hooks install into the workspace `.kiro/hooks`, not a global location.
-
-## Engineering rules
-
-These may later move into a separate steering file. Do not create that file unless asked.
-
-- TypeScript: strictest tsconfig. ESLint with typescript-eslint `strictTypeChecked` and `stylisticTypeChecked`, plus quality plugins.
-- Web performance is a priority: fast load, nothing heavy on the main thread.
-- Self-host fonts; no remote font fetch (required for GDPR compliance in Germany).
-- Order the HTML `<head>` correctly.
-- Provide minimal SEO and an `llms.txt` so automated (agentic) reviewers can read the site.
 
 ## Verified Kiro IDE hook behavior (2026-11-28)
 

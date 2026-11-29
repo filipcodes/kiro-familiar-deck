@@ -1,0 +1,18 @@
+{
+  "name": "@fixture/app",
+  "private": true,
+  "dependencies": {
+    "left-pad": "^1.3.0",
+    "@kiro-familiar-deck/tools-kiro": "workspace:*"
+  },
+  "devDependencies": {
+    "dev-helpers": "file:../../tools/kiro"
+  },
+  "peerDependencies": {
+    "aliased-tools": "workspace:@kiro-familiar-deck/tools-kiro@*"
+  },
+  "optionalDependencies": {
+    "linked-lib": "link:../../tools/kiro/lib",
+    "bare-relative": "../../tools/kiro"
+  }
+}

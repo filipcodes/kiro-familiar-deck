@@ -1,0 +1,12 @@
+{
+  "name": "@fixture/app",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@fixture/shared": "workspace:*",
+    "react": "^19.0.0"
+  },
+  "devDependencies": {
+    "local-lib": "file:../shared"
+  }
+}

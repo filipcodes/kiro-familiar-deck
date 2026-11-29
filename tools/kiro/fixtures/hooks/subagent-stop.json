@@ -1,0 +1,12 @@
+{
+  "source": "https://kiro.dev/docs/hooks/types/",
+  "note": "Shape copied from the page's SubagentStop example (CLI V3 only).",
+  "event": {
+    "hook_event_name": "SubagentStop",
+    "cwd": "/tmp/kiro-fixture-workspace",
+    "session_id": "test-session-0001",
+    "agent_id": "test-subagent-run-0001",
+    "agent_name": "reviewer",
+    "last_assistant_message": "The subagent's final reply."
+  }
+}

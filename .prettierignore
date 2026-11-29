@@ -1,0 +1,17 @@
+# Steering, specs, hooks and settings: formatting must never rewrite steering bullets or task titles.
+.kiro/
+
+# Fixtures hold exact bytes that tests compare against.
+tools/kiro/fixtures/
+
+pnpm-lock.yaml
+node_modules/
+dist/
+build/
+coverage/
+*.tsbuildinfo
+
+# Local, uncommitted material.
+semantic-review/
+.kiroween/
+preliminary-research/

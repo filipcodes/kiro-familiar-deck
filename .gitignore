@@ -1,2 +1,11 @@
 .kiroween/
 preliminary-research/
+
+# Dependencies
+node_modules/
+
+# Build and test output
+dist/
+build/
+coverage/
+*.tsbuildinfo

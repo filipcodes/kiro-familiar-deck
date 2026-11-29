@@ -1,0 +1,314 @@
+{
+  "pbtResults": {
+    "1.8 Write property test for the Boundary_Checker": {
+      "status": "passed",
+      "lastRunTimestamp": 1795965162374
+    }
+  },
+  "executionHistory": {
+    "1.1 Create the Baseline_Commit from the current `decisions.md`": [
+      {
+        "executionId": "9f2392de-1c25-4bff-81b6-0c09cb924803",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795952371290
+      },
+      {
+        "executionId": "9f2392de-1c25-4bff-81b6-0c09cb924803",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795952388123
+      },
+      {
+        "executionId": "9f2392de-1c25-4bff-81b6-0c09cb924803",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795952947603
+      }
+    ],
+    "1.2 Verify installed tool versions and record them in `tech.md`": [
+      {
+        "executionId": "9f2392de-1c25-4bff-81b6-0c09cb924803",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795952372247
+      },
+      {
+        "executionId": "9f2392de-1c25-4bff-81b6-0c09cb924803",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795952963986
+      },
+      {
+        "executionId": "9f2392de-1c25-4bff-81b6-0c09cb924803",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795953142233
+      }
+    ],
+    "1.3 Split the engineering rules into `engineering.md`": [
+      {
+        "executionId": "9f2392de-1c25-4bff-81b6-0c09cb924803",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795952373272
+      },
+      {
+        "executionId": "9f2392de-1c25-4bff-81b6-0c09cb924803",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795953157172
+      },
+      {
+        "executionId": "9f2392de-1c25-4bff-81b6-0c09cb924803",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795955703853
+      }
+    ],
+    "1.4 Write the boundary, product, tech and structure steering": [
+      {
+        "executionId": "9f2392de-1c25-4bff-81b6-0c09cb924803",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795952374239
+      },
+      {
+        "executionId": "9f2392de-1c25-4bff-81b6-0c09cb924803",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795953157209
+      },
+      {
+        "executionId": "9f2392de-1c25-4bff-81b6-0c09cb924803",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795955704635
+      }
+    ],
+    "1.5 Create the pnpm workspace skeleton and toolchain": [
+      {
+        "executionId": "9f2392de-1c25-4bff-81b6-0c09cb924803",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795952375276
+      },
+      {
+        "executionId": "9f2392de-1c25-4bff-81b6-0c09cb924803",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795953157250
+      },
+      {
+        "executionId": "9f2392de-1c25-4bff-81b6-0c09cb924803",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795955704927
+      }
+    ],
+    "1.6 Implement `lib/boundary.ts` and the `check-boundary.ts` CLI": [
+      {
+        "executionId": "9f2392de-1c25-4bff-81b6-0c09cb924803",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795952376269
+      },
+      {
+        "executionId": "9f2392de-1c25-4bff-81b6-0c09cb924803",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795955709010
+      },
+      {
+        "executionId": "9f2392de-1c25-4bff-81b6-0c09cb924803",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795956679135
+      }
+    ],
+    "1.7 Write boundary fixture trees and example tests": [
+      {
+        "executionId": "9f2392de-1c25-4bff-81b6-0c09cb924803",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795952377773
+      },
+      {
+        "executionId": "9f2392de-1c25-4bff-81b6-0c09cb924803",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795956683997
+      },
+      {
+        "executionId": "38629eb4-ea7d-4521-a7da-ba5da8cbd91a",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795957286653
+      },
+      {
+        "executionId": "38629eb4-ea7d-4521-a7da-ba5da8cbd91a",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795958202583
+      }
+    ],
+    "1.8 Write property test for the Boundary_Checker": [
+      {
+        "executionId": "9f2392de-1c25-4bff-81b6-0c09cb924803",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795952378285
+      },
+      {
+        "executionId": "9f2392de-1c25-4bff-81b6-0c09cb924803",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795956684932
+      },
+      {
+        "executionId": "38629eb4-ea7d-4521-a7da-ba5da8cbd91a",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795957286694
+      },
+      {
+        "executionId": "38629eb4-ea7d-4521-a7da-ba5da8cbd91a",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795958203233
+      }
+    ],
+    "1.9 Implement shared hook libraries and the hook test harness": [
+      {
+        "executionId": "9f2392de-1c25-4bff-81b6-0c09cb924803",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795952379745
+      },
+      {
+        "executionId": "9f2392de-1c25-4bff-81b6-0c09cb924803",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795955709861
+      },
+      {
+        "executionId": "9f2392de-1c25-4bff-81b6-0c09cb924803",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795956679895
+      }
+    ],
+    "1.10 Create the base Hook_Fixture set": [
+      {
+        "executionId": "9f2392de-1c25-4bff-81b6-0c09cb924803",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795952380227
+      },
+      {
+        "executionId": "9f2392de-1c25-4bff-81b6-0c09cb924803",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795956685687
+      },
+      {
+        "executionId": "c8d98b7e-54cc-4a28-b7e8-30c966e59e05",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795957095762
+      }
+    ],
+    "1.12 Write steering and repository consistency tests": [
+      {
+        "executionId": "9f2392de-1c25-4bff-81b6-0c09cb924803",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795952381737
+      },
+      {
+        "executionId": "38629eb4-ea7d-4521-a7da-ba5da8cbd91a",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795960625247
+      },
+      {
+        "executionId": "1f7f251b-9a13-4582-b796-364042330269",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795965208117
+      },
+      {
+        "executionId": "1f7f251b-9a13-4582-b796-364042330269",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795965831212
+      }
+    ],
+    "1.13 Demo: show the skeleton and the boundary check": [
+      {
+        "executionId": "9f2392de-1c25-4bff-81b6-0c09cb924803",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795952382121
+      },
+      {
+        "executionId": "38629eb4-ea7d-4521-a7da-ba5da8cbd91a",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795960625828
+      },
+      {
+        "executionId": "1f7f251b-9a13-4582-b796-364042330269",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795965834952
+      },
+      {
+        "executionId": "1f7f251b-9a13-4582-b796-364042330269",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795966248480
+      }
+    ],
+    "1.14 Add Prettier, the one-line comment rule and the code-quality ESLint rules": [
+      {
+        "executionId": "38629eb4-ea7d-4521-a7da-ba5da8cbd91a",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795960621213
+      },
+      {
+        "executionId": "38629eb4-ea7d-4521-a7da-ba5da8cbd91a",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795960629779
+      },
+      {
+        "executionId": "1f7f251b-9a13-4582-b796-364042330269",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795961510425
+      },
+      {
+        "executionId": "1f7f251b-9a13-4582-b796-364042330269",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795963380393
+      }
+    ],
+    "1.15 Fix boundary checker review findings": [
+      {
+        "executionId": "38629eb4-ea7d-4521-a7da-ba5da8cbd91a",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795960621728
+      },
+      {
+        "executionId": "1f7f251b-9a13-4582-b796-364042330269",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795963385217
+      },
+      {
+        "executionId": "1f7f251b-9a13-4582-b796-364042330269",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795965204091
+      }
+    ],
+    "1.16 Fix hook library review findings": [
+      {
+        "executionId": "38629eb4-ea7d-4521-a7da-ba5da8cbd91a",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795960623240
+      },
+      {
+        "executionId": "1f7f251b-9a13-4582-b796-364042330269",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795963386150
+      },
+      {
+        "executionId": "1f7f251b-9a13-4582-b796-364042330269",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795965204227
+      }
+    ],
+    "1.17 Fix fixture and tech.md review findings": [
+      {
+        "executionId": "38629eb4-ea7d-4521-a7da-ba5da8cbd91a",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795960624247
+      },
+      {
+        "executionId": "1f7f251b-9a13-4582-b796-364042330269",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795963386799
+      },
+      {
+        "executionId": "1f7f251b-9a13-4582-b796-364042330269",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795965204300
+      }
+    ],
+    "1. Steering split, boundary steering, workspace skeleton and boundary check": [
+      {
+        "executionId": "1f7f251b-9a13-4582-b796-364042330269",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1795966248520
+      }
+    ]
+  }
+}
