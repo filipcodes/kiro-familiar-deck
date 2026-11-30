@@ -1,0 +1,84 @@
+name: Kiro judge
+
+on:
+  workflow_dispatch:
+    inputs:
+      scope:
+        description: "repository or packages/<name>"
+        required: false
+        default: repository
+      model:
+        description: "Model id (empty uses the agent's default)"
+        required: false
+        default: ""
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  preflight:
+    name: Preflight
+    runs-on: ubuntu-latest
+    timeout-minutes: 2
+    outputs:
+      has-key: ${{ steps.key.outputs.has-key }}
+    steps:
+      - name: Check for KIRO_API_KEY
+        id: key
+        env:
+          KIRO_API_KEY: ${{ secrets.KIRO_API_KEY }}
+        run: |
+          if [ -n "$KIRO_API_KEY" ]; then
+            echo "has-key=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "has-key=false" >> "$GITHUB_OUTPUT"
+            echo "::notice::KIRO_API_KEY is not set; skipping the Kiro judge run."
+          fi
+
+  judge:
+    name: Judge
+    needs: preflight
+    if: needs.preflight.outputs.has-key == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Install Kiro CLI
+        # Install command from https://kiro.dev/docs/cli/headless/
+        run: |
+          curl -fsSL https://cli.kiro.dev/install | bash
+          echo "$HOME/.local/bin" >> "$GITHUB_PATH"
+
+      - name: Show Kiro CLI version
+        run: kiro-cli --version
+
+      - name: Run judge agent
+        env:
+          KIRO_API_KEY: ${{ secrets.KIRO_API_KEY }}
+          SCOPE: ${{ inputs.scope }}
+          MODEL: ${{ inputs.model }}
+        run: |
+          mkdir -p judge-output
+          model_label="${MODEL:-default}"
+          prompt="Model id: ${model_label}. Scope: ${SCOPE:-repository}. Score the scope against the Kiroween 2026 judging criteria and reply with exactly one Judge_Result JSON object."
+          args=(chat --v3 --no-interactive --agent judge)
+          if [ -n "$MODEL" ]; then
+            args+=(--model "$MODEL")
+          fi
+          kiro-cli "${args[@]}" "$prompt" > judge-output/judge-result.txt 2> judge-output/kiro-cli.log
+
+      - name: Upload judge output
+        if: always()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: judge-output
+          path: judge-output/
+          if-no-files-found: warn

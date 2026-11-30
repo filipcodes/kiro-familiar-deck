@@ -643,7 +643,7 @@ Conventions used in this plan:
     - With a stub `kiro-cli` on `PATH` whose login check fails, assert exit 1 and the login command on stderr. With a stub that replays a 9.5 fixture, assert the parsed result is written. Assert the argument array contains every required flag and only the configured trust-tools.
     - _Requirements: 6.5, 6.6, 28.2, 28.3_
 
-  - [ ] 9.13 Write `.github/workflows/ci.yml`
+  - [x] 9.13 Write `.github/workflows/ci.yml`
     - Kept (2026-11-29): unchanged by the task 9 reduction.
     - Trigger on push and pull request to `main`. Top-level `permissions: contents: read`. Steps: checkout, pnpm setup, `setup-node` with `node-version-file: .nvmrc`, `pnpm install --frozen-lockfile`, `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm test`, `pnpm check:boundary`, `node tools/kiro/check-dogfood.ts`, and actionlint over every file in `.github/workflows/`.
     - Step-level conditions with `hashFiles`: run `streamdeck validate` (Elgato CLI at the version recorded in `tech.md`) when the plugin package exists, and a Lighthouse budget check against `tools/kiro/lighthouse-budget.json` when the website package exists.

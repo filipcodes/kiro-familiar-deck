@@ -15,7 +15,11 @@
     "format:check": "prettier --check .",
     "test": "pnpm --recursive --if-present test",
     "check:boundary": "node tools/kiro/check-boundary.ts",
-    "generate:judge-schema": "node tools/kiro/generate-judge-schema.ts"
+    "generate:judge-schema": "node tools/kiro/generate-judge-schema.ts",
+    "prepare": "simple-git-hooks"
+  },
+  "simple-git-hooks": {
+    "pre-commit": "pnpm exec lint-staged"
   },
   "devDependencies": {
     "@eslint-community/eslint-plugin-eslint-comments": "^4.8.1",
@@ -26,7 +30,9 @@
     "eslint-plugin-import-x": "^4.18.1",
     "eslint-plugin-sonarjs": "^4.2.3",
     "eslint-plugin-unicorn": "^80.0.0",
+    "lint-staged": "^17.6.3",
     "prettier": "3.10.1",
+    "simple-git-hooks": "^2.14.0",
     "typescript": "~6.0.3",
     "typescript-eslint": "8.74.0"
   }

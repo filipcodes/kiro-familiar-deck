@@ -1,3 +1,7 @@
 packages:
   - packages/*
   - tools/*
+
+# The root prepare script installs the git hooks, so this postinstall stays off.
+allowBuilds:
+  simple-git-hooks: false
