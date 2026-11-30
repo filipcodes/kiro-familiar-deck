@@ -6,17 +6,18 @@ Builds `packages/bridge` from `requirements.md` and `design.md`. TypeScript, no 
 
 ## Tasks
 
-- [ ] 1. Package skeleton
+- [x] 1. Package skeleton
   - _Depends on: none_
-  - [ ] 1.1 Create `packages/bridge`
+  - [x] 1.1 Create `packages/bridge`
     - `package.json` (`name` `@kiro-familiar-deck/bridge`, `private: true`, `type: module`, scripts `build`, `typecheck`, `test` as `vitest --run`), `tsconfig.json` extending `../../tsconfig.base.json` with `erasableSyntaxOnly` and `allowImportingTsExtensions`, `vitest.config.ts` and `test-setup.ts` with the seed and `numRuns` from `testing.md`.
     - Dev dependencies resolved with `pnpm view <pkg> version`: `vitest`, `fast-check`, `@fast-check/vitest`, `esbuild`, `@types/node`. Add the package to the root `typecheck` and `lint` coverage.
     - `build`: esbuild bundles `src/bin/hook.ts`, `src/bin/installer.ts` and `src/bin/console-deck.ts` into `dist/*.mjs` (platform `node`, format `esm`).
     - `pnpm typecheck`, `pnpm lint`, `pnpm format:check`, `pnpm test` and `pnpm check:boundary` pass.
-  - [ ] 1.2 Shared constants and protocol types
+  - [x] 1.2 Shared constants and protocol types
     - `src/protocol.ts`: the constants table from the design, `ALLOW_OUTPUT`, `DENY_OUTPUT`, the Permission_Request, Status_Event, decision answer and Discovery_File types, and validators that never throw.
     - _Requirements: 3.1, 4.2, 4.3, 4.4, 9.1_
-  - [ ] 1.3 Demo: show the empty package passing every repo check.
+  - [x] 1.3 Demo: show the empty package passing every repo check.
+    - Done 2026-11-30: install, build (no entry points yet), typecheck, lint, format check, tests (19 in the bridge, 280 in tools) and boundary check pass. `pnpm-workspace.yaml` allows the esbuild postinstall.
 
 - [ ] 2. Hook event input
   - _Depends on: 1_
