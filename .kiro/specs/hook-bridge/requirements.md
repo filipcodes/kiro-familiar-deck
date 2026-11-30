@@ -15,7 +15,7 @@ Out of scope: the deck layout, key art and sound (plugin and art-engine specs), 
 - **Hook_Script**: the single bundled JavaScript file that implements the Hook_Command.
 - **Trigger**: one of `SessionStart`, `UserPromptSubmit`, `PreToolUse`, `PermissionRequest`, `PostToolUse`, `Stop`.
 - **Hook_Event**: the JSON document Kiro writes to the Hook_Command's stdin. Every Hook_Event has `session_id`, `hook_event_name` and `cwd`; tool events add `tool_name` and `tool_input`; PermissionRequest adds `permission`; PostToolUse adds `tool_response` (`tech.md`).
-- **Malformed_Stdin**: stdin that is not a Hook_Event of the expected Trigger: empty input, invalid UTF-8, invalid or truncated JSON, wrong shape, wrong field types, input over the size cap, or input not complete within the read deadline.
+- **Malformed_Stdin**: stdin that is not a Hook_Event of the expected Trigger: empty input, invalid UTF-8, invalid or truncated JSON, wrong shape, wrong field types, input over the size cap, input not complete within the read deadline, or input cut short by a stream error. Input stopped by the cap, the deadline or an error is Malformed_Stdin even when the bytes read so far parse. A PermissionRequest whose `permission` has no non-blank `command` or `resource` text is also Malformed_Stdin.
 - **Plugin_Server**: the local HTTP server that the Stream Deck plugin process runs, built from the Bridge's server module.
 - **Data_Dir**: the per-user directory the Bridge uses for runtime files: `~/Library/Application Support/kiro-familiar-deck/` on macOS, `%APPDATA%\kiro-familiar-deck\` on Windows, computed at run time.
 - **Discovery_File**: `bridge.json` in the Data_Dir. It holds the Plugin_Server's port and Access_Token.
@@ -32,6 +32,7 @@ Out of scope: the deck layout, key art and sound (plugin and art-engine specs), 
 - **Pending_Request**: a Permission_Request the Permission_Broker holds that has no decision yet and is not withdrawn or expired.
 - **Displayed_Request**: the Pending_Request the deck currently shows for a session.
 - **Deck_Press**: an approve or deny key press that names the Request_Id it was shown with.
+- **Answered_Match**: a record of a Permission_Request the Permission_Broker decided or expired, kept with its session id and Match_Key until its PostToolUse arrives or its time to live ends.
 - **Arm_Delay**: the minimum time a request must be displayed before a Deck_Press on it counts.
 - **Status_Event**: the message the Hook_Command sends for every Trigger other than PermissionRequest.
 - **Session_Tracker**: the plugin-side state that maps each Kiro session to one Familiar and its activity state.
@@ -113,6 +114,7 @@ Out of scope: the deck layout, key art and sound (plugin and art-engine specs), 
 3. THE Permission_Broker SHALL decide each Pending_Request at most once, and SHALL ignore every later Deck_Press on it.
 4. THE Permission_Broker SHALL have no code path that decides `allow` without a Deck_Press.
 5. WHILE a session has several Pending_Requests, THE Permission_Broker SHALL display them one at a time in arrival order.
+6. IF a change listener throws, THEN THE Permission_Broker SHALL catch and report the error, still notify the other listeners, and complete the operation that caused the change.
 
 ### Requirement 7: Show what is being approved
 
@@ -122,6 +124,9 @@ Out of scope: the deck layout, key art and sound (plugin and art-engine specs), 
 
 1. THE Permission_Broker SHALL expose for the Displayed_Request its `tool_name`, `permission.capability` and the full `permission.command` or `permission.resource` text, unchanged.
 2. THE Permission_Broker SHALL expose the session the Displayed_Request belongs to, so that the deck shows it on that session's Familiar.
+3. THE Permission_Broker SHALL expose the number of Pending_Requests for each session and in total, so that the deck shows how many requests are waiting for the user.
+4. IF a Permission_Request has no non-blank `permission.command` or `permission.resource` text, THEN THE Permission_Broker SHALL reject it, and THE Hook_Command SHALL treat the PermissionRequest as Malformed_Stdin.
+5. THE text shown for a Permission_Request SHALL be its `permission.command` when that is non-blank, and its `permission.resource` otherwise.
 
 ### Requirement 8: Withdrawal
 
@@ -129,11 +134,12 @@ Out of scope: the deck layout, key art and sound (plugin and art-engine specs), 
 
 #### Acceptance Criteria
 
-1. WHEN the Plugin_Server receives a PostToolUse Status_Event whose session id and Match_Key equal those of a Pending_Request, THE Permission_Broker SHALL withdraw the oldest such Pending_Request.
+1. WHEN the Plugin_Server receives a PostToolUse Status_Event, THE Permission_Broker SHALL first consume the oldest live Answered_Match with the same session id and Match_Key and withdraw nothing; only when there is none SHALL it withdraw the oldest Pending_Request with the same session id and Match_Key.
 2. WHEN a Pending_Request reaches its expiry time, THE Permission_Broker SHALL withdraw it.
 3. THE Permission_Broker SHALL set each expiry time earlier than the Hook_Command's Deck_Deadline, so that the deck stops showing a request before the Hook_Command gives up.
 4. WHEN a Pending_Request is withdrawn, THE Plugin_Server SHALL end the waiting Hook_Command's request without a decision.
 5. THE Match_Key SHALL be equal for a PermissionRequest and a PostToolUse whose `tool_input` differ only by keys with `null` values or by key order (`tech.md`).
+6. WHEN the Permission_Broker decides or expires a Permission_Request, THE Permission_Broker SHALL record an Answered_Match for it, and SHALL drop the Answered_Match after `ANSWERED_MATCH_TTL_MS`.
 
 ### Requirement 9: Session activity
 
@@ -154,4 +160,6 @@ Out of scope: the deck layout, key art and sound (plugin and art-engine specs), 
 - Deck_Deadline length. The design uses 60 s; a longer deadline helps deck users, a shorter one brings Kiro's prompt back sooner for users who are not looking at the deck.
 - How the user runs the Installer: an npm package (`npx`), the Kiro power, or a key in the plugin.
 - Cancel during a pending PermissionRequest is not captured yet. Requirement 8.1 assumes its PostToolUse carries the same `tool_input` as the PermissionRequest.
+- Whether Kiro fires PostToolUse for a call the hook denied. If it does not, the denied call's Answered_Match stays until its time to live ends. If an identical call is then cancelled, its PostToolUse consumes that Answered_Match, and the cancelled request stays on the deck until it expires. A press on it then reaches no hook, so this is safe but confusing. Task 7.3 checks it.
+- Two identical calls in one session where the second is cancelled before the first call's PostToolUse arrives. The cancel's PostToolUse consumes the first call's Answered_Match, so the cancelled request stays on the deck until the first call's PostToolUse arrives or the request expires. Task 7.3 checks it.
 - Windows: the Data_Dir and file permissions are designed but not tested on Windows.

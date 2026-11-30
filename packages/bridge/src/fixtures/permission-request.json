@@ -1,0 +1,18 @@
+{
+  "source": "tech.md, Captured Kiro IDE hook payloads (2026-11-30)",
+  "note": "Description text is a placeholder; timeout is left out, as Kiro omits null-valued keys here.",
+  "trigger": "PermissionRequest",
+  "event": {
+    "session_id": "sess_fixture",
+    "hook_event_name": "PermissionRequest",
+    "cwd": "/workspace",
+    "tool_name": "execute_bash",
+    "tool_input": {
+      "command": "cat hello.txt",
+      "description": "Show hello.txt",
+      "cwd": "/workspace",
+      "run_in_background": false
+    },
+    "permission": { "capability": "shell", "resource": "cat hello.txt", "command": "cat hello.txt" }
+  }
+}

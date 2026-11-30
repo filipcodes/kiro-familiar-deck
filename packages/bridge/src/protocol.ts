@@ -10,6 +10,7 @@ export const HOOK_TIMEOUT_S = 5;
 export const MAX_BODY_BYTES = 2 * 1024 * 1024;
 export const IDLE_TIMEOUT_MS = 120_000;
 export const SESSION_EXPIRY_MS = 3_600_000;
+export const ANSWERED_MATCH_TTL_MS = 1_800_000;
 
 /** Exact stdout that allows the held tool call (decisions.md, verified 2026-11-28). */
 export const ALLOW_OUTPUT = '{"hookSpecificOutput":{"decision":{"behavior":"allow"}}}';
@@ -98,21 +99,27 @@ export function isStatusTrigger(value: unknown): value is StatusTrigger {
   return value !== "PermissionRequest" && isTrigger(value);
 }
 
-/** A permission is only shown when it has a capability and the command or resource text to show. */
+/** A permission is only shown when it has a capability and a non-blank command or resource text. */
 export function isPermissionInfo(value: unknown): value is PermissionInfo {
   if (!isRecord(value) || !isNonEmptyString(value["capability"])) return false;
   const { command, resource } = value;
   if (!isOptional(command, isString) || !isOptional(resource, isString)) return false;
-  return typeof command === "string" || typeof resource === "string";
+  return isShownText(command) || isShownText(resource);
 }
 
-/** The text the deck shows for a permission: the command, else the resource, unchanged. */
+/** The text the deck shows for a permission: a non-blank command, else the resource, unchanged. */
 export function permissionText(permission: PermissionInfo): string {
-  return permission.command ?? permission.resource ?? "";
+  const { command, resource = "" } = permission;
+  if (isShownText(command)) return command;
+  return resource;
 }
 
 function isString(value: unknown): value is string {
   return typeof value === "string";
+}
+
+function isShownText(value: unknown): value is string {
+  return typeof value === "string" && value.trim().length > 0;
 }
 
 function isOptional(value: unknown, check: Check): boolean {

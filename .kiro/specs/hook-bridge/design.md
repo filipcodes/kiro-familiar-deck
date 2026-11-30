@@ -69,6 +69,7 @@ Build: esbuild bundles each `src/bin/*.ts` into one `.mjs` file in `dist/`. `dis
 | `MAX_BODY_BYTES` | 2 MiB | Server rejects larger bodies with 413. |
 | `IDLE_TIMEOUT_MS` | 120,000 | Session shown as sleeping. |
 | `SESSION_EXPIRY_MS` | 3,600,000 | Session removed; the IDE has no SessionEnd trigger. |
+| `ANSWERED_MATCH_TTL_MS` | 1,800,000 | How long a decided or expired call waits for its PostToolUse; covers long tool runs and a late answer in Kiro's own prompt. |
 
 ## Hook_File
 
@@ -130,7 +131,7 @@ The server holds the response. Answers: `200 {"requestId": "<uuid>", "decision":
 
 ## Hook_Command flow
 
-1. Read stdin (`STDIN_CAP_BYTES`, `STDIN_READ_DEADLINE_MS`) and parse for the Trigger from `argv[2]`. Unknown Trigger or Malformed_Stdin: one stderr line, exit 0, empty stdout, no transport call.
+1. Read stdin (`STDIN_CAP_BYTES`, `STDIN_READ_DEADLINE_MS`) and parse for the Trigger from `argv[2]`. `readStdin` returns `{ bytes, truncated }`. When `truncated` is `true` (cap, deadline or stream error), the input is Malformed_Stdin even if the bytes read so far parse as a valid Hook_Event; `runHook` checks the flag before it parses. Unknown Trigger or Malformed_Stdin: one stderr line, exit 0, empty stdout, no transport call.
 2. Read the Discovery_File. Missing or invalid: exit 0, empty stdout.
 3. Status Trigger: send the Status_Event with `STATUS_SEND_TIMEOUT_MS`; ignore every result; exit 0, empty stdout.
 4. PermissionRequest: build the Permission_Request (`expiresAt = now + DECK_DEADLINE_MS − EXPIRY_MARGIN_MS`), start the deadline timer at `DECK_DEADLINE_MS`, send, and wait for the first of: response, connection error, deadline.
@@ -140,18 +141,22 @@ The server holds the response. Answers: `200 {"requestId": "<uuid>", "decision":
 
 ## Permission_Broker
 
-State: per session, a FIFO queue of Pending_Requests. The Displayed_Request of a session is the head of its queue; `displayedSince` is the time it became head.
+State: per session, a FIFO queue of Pending_Requests. The Displayed_Request of a session is the head of its queue; `since` is the time it became head. A list of Answered_Matches (session id, Match_Key, `until`) records calls the broker decided or expired whose PostToolUse has not arrived yet.
 
 | Method | Behavior |
 | --- | --- |
-| `submit(request, now)` | Validates and enqueues; returns `{ outcome: Promise<"allow" \| "deny" \| "withdrawn" \| "expired"> }`. |
-| `displayed(sessionId)` | `{ requestId, sessionId, toolName, capability, text, since }` or `undefined`. `text` is `permission.command`, else `permission.resource`, unchanged. |
-| `press({ requestId, action }, now)` | Counts only if `requestId` is the head of its session and `now − since ≥ ARM_DELAY_MS`; resolves the outcome, dequeues and returns `true`. Otherwise returns `false` and changes nothing. |
-| `withdrawByMatch({ sessionId, matchKey })` | Removes the oldest Pending_Request with both equal; resolves `withdrawn`. |
-| `tick(now)` | Removes every Pending_Request with `expiresAt ≤ now`; resolves `expired`. |
-| `onChange(listener)` | Called after every state change, for rendering. |
+| `new PermissionBroker({ onListenerError? })` | `onListenerError` receives errors thrown by `onChange` listeners; the default logs them with `console.error`. |
+| `submit(request: unknown, now): Result<Submission>` | Validates (an invalid request, or a `requestId` that is already pending, gives `{ ok: false, error }`) and enqueues. `Submission` is `{ outcome: Promise<"allow" \| "deny" \| "withdrawn" \| "expired"> }`. A request already past `expiresAt` resolves `expired` at once, is not queued, and is recorded as an Answered_Match. |
+| `displayed(sessionId)` | `{ requestId, sessionId, toolName, capability, text, since, waiting }` or `undefined`. `text` is a non-blank `permission.command`, else `permission.resource`, unchanged. `waiting` is the number of Pending_Requests of the session, the displayed one included. |
+| `totalWaiting()` | The number of Pending_Requests across all sessions. |
+| `press({ requestId, action }, now): boolean` | Counts only if `requestId` is the head of its session, `now − since ≥ ARM_DELAY_MS` and `now < expiresAt`. Then it resolves the outcome, dequeues, records an Answered_Match and returns `true`. Otherwise it returns `false` and changes nothing. |
+| `withdrawByMatch({ sessionId, matchKey }, now): boolean` | If a live Answered_Match has both equal, it consumes the oldest one and returns `false`: the PostToolUse belongs to that answered call. Otherwise it removes the oldest Pending_Request with both equal, resolves `withdrawn` and returns `true`. `now` restarts the Arm_Delay when the head changes. |
+| `tick(now)` | Drops Answered_Matches with `until ≤ now`. Removes every Pending_Request with `expiresAt ≤ now`, resolves `expired` and records an Answered_Match for each. |
+| `onChange(listener)` | Called after every state change, for rendering. Returns an unsubscribe function. A listener that throws is caught and reported; it never reaches the broker's callers and never stops other listeners. |
 
 `allow` is produced in exactly one place: `press` with `action: "approve"`.
+
+An Answered_Match lives for `ANSWERED_MATCH_TTL_MS`. Without it, when two identical calls are pending in one session, the PostToolUse of the first (approved) call would withdraw the second, still-pending call.
 
 ## Session_Tracker
 
@@ -192,6 +197,10 @@ Property 9: Display order is arrival order. For every sequence of submits to one
 
 Property 10: One familiar per session. For every event sequence over any set of session ids, the Session_Tracker holds exactly one `familiarId` per live session and never changes it. (Requirement 9.4)
 
+Property 12: Waiting counts match the pending requests. For every operation sequence, `displayed(s).waiting` equals the number of Pending_Requests of session s, and `totalWaiting()` equals the number across all sessions. (Requirement 7.3)
+
+Property 13: An answered call's PostToolUse never withdraws another call. For every operation sequence, a `withdrawByMatch` that finds a live Answered_Match with the same session and Match_Key consumes it and leaves every Pending_Request in place. (Requirement 8.1)
+
 Property 11: The Installer is confined and idempotent. For every Target_Workspace tree, `install` changes only the Hook_File in it, two runs give byte-identical output, and `uninstall` removes only the Hook_File. (Requirements 1.4 to 1.6)
 
 ## Safety rule mapping
@@ -200,12 +209,12 @@ Property 11: The Installer is confined and idempotent. For every Target_Workspac
 | --- | --- |
 | On timeout, or when the plugin is unreachable, fall back to Kiro's own permission prompt. | 3, 4, 5 |
 | Never allow a tool call automatically. Only an explicit user action on the deck may allow it. | 1, 2, 8 |
-| Show the user what they are approving. | 6, 7 (the shown request is the one withdrawn and decided) |
+| Show the user what they are approving. | 6, 7 (the shown request is the one withdrawn and decided), 12 (how many requests wait), 13 (a waiting request is not removed by another call's PostToolUse) |
 
 ## Testing strategy
 
 - Vitest with `@fast-check/vitest`, the fixed seed and `numRuns: 100` in the package's own setup file (`testing.md`).
-- Properties 1, 2, 8 and 9: model-based tests with `fc.commands` against the Permission_Broker and a fake clock.
+- Properties 1, 2, 8, 9, 12 and 13: model-based tests with `fc.commands` against the Permission_Broker and a fake clock. The model mirrors the Answered_Matches, and every step compares the waiting counts.
 - Properties 3 to 5: `runHook` with a fake transport arbitrary and a fake clock; Property 5 also reuses a Malformed_Stdin arbitrary written for the package.
 - Property 6: real `startPluginServer` on an ephemeral port in a temp Data_Dir, with the real transport.
 - Property 11: temp directories.

@@ -1,0 +1,11 @@
+{
+  "source": "tech.md, Captured Kiro IDE hook payloads (2026-11-30)",
+  "note": "Field names and types as captured; text values are placeholders.",
+  "trigger": "UserPromptSubmit",
+  "event": {
+    "session_id": "sess_fixture",
+    "hook_event_name": "UserPromptSubmit",
+    "cwd": "/workspace",
+    "prompt": "Show me hello.txt"
+  }
+}

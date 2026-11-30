@@ -115,13 +115,16 @@ describe("permissions", () => {
     expect(isPermissionInfo({ capability: "shell" })).toBe(false);
     expect(isPermissionInfo({ capability: "", command: "ls" })).toBe(false);
     expect(isPermissionInfo({ capability: "shell", command: 1 })).toBe(false);
+    expect(isPermissionInfo({ capability: "shell", command: "" })).toBe(false);
+    expect(isPermissionInfo({ capability: "shell", command: " \n", resource: "\t" })).toBe(false);
   });
 
-  it("show the command, else the resource", () => {
+  it("show a non-blank command, else the resource", () => {
     expect(permissionText({ capability: "shell", command: "ls -la", resource: "x" })).toBe(
       "ls -la",
     );
     expect(permissionText({ capability: "fs_read", resource: "a.txt" })).toBe("a.txt");
+    expect(permissionText({ capability: "shell", command: " ", resource: "ls" })).toBe("ls");
   });
 
   it("never treat PermissionRequest as a status trigger", () => {

@@ -1,0 +1,13 @@
+{
+  "source": "tech.md, Captured Kiro IDE hook payloads (2026-11-30)",
+  "note": "Field names and types as captured; text values are placeholders.",
+  "trigger": "PostToolUse",
+  "event": {
+    "session_id": "sess_fixture",
+    "hook_event_name": "PostToolUse",
+    "cwd": "/workspace",
+    "tool_name": "fs_write",
+    "tool_input": { "path": "/workspace/hello.txt", "text": "hello\n" },
+    "tool_response": "Wrote /workspace/hello.txt"
+  }
+}

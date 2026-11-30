@@ -19,39 +19,44 @@ Builds `packages/bridge` from `requirements.md` and `design.md`. TypeScript, no 
   - [x] 1.3 Demo: show the empty package passing every repo check.
     - Done 2026-11-30: install, build (no entry points yet), typecheck, lint, format check, tests (19 in the bridge, 280 in tools) and boundary check pass. `pnpm-workspace.yaml` allows the esbuild postinstall.
 
-- [ ] 2. Hook event input
+- [x] 2. Hook event input
   - _Depends on: 1_
-  - [ ] 2.1 `src/stdin.ts` and `src/event.ts`
+  - [x] 2.1 `src/stdin.ts` and `src/event.ts`
     - `readStdin` with cap and deadline; `parseHookEvent(bytes, trigger)` per Requirement 2.2, ignoring extra fields.
     - _Requirements: 2.1, 2.2, 2.3, 2.5_
-  - [ ] 2.2 Captured fixtures
+  - [x] 2.2 Captured fixtures
     - Under `src/fixtures/`, one fixture per Trigger from the captured shapes in `tech.md` (SessionStart, UserPromptSubmit, PreToolUse and PostToolUse for `execute_bash`, `fs_write` and `read_file`, PermissionRequest with and without `timeout`, Stop), with paths replaced by `/workspace` and session ids by `sess_fixture`. Each records `"source": "tech.md, Captured Kiro IDE hook payloads (2026-11-30)"`.
     - Example tests: every fixture parses for its own Trigger and fails for another Trigger.
     - _Requirements: 2.2_
-  - [ ] 2.3 Malformed_Stdin arbitrary
+  - [x] 2.3 Malformed_Stdin arbitrary
     - `src/test-helpers/stdin-arbitrary.ts`: random bytes, invalid UTF-8, truncated JSON, wrong-shape JSON, wrong-typed fields, wrong `hook_event_name`, and valid events, each tagged malformed or not.
     - Test: `parseHookEvent(sample).ok === !sample.malformed`.
     - _Requirements: 2.2, 2.4_
-  - [ ] 2.4 `src/canonical.ts` and `src/exit-code.ts`
+  - [x] 2.4 `src/canonical.ts` and `src/exit-code.ts`
     - `canonicalInput`, `matchKey`, `parseExitCode`. Examples from the captured `tool_response` strings, including `Command timed out after 120000ms` with `Exit Code: -1`.
     - _Requirements: 8.5, 9.1_
-  - [ ] 2.5 Property 7 test: Match_Key ignores nulls and key order
+  - [x] 2.5 Property 7 test: Match_Key ignores nulls and key order
     - **Validates: Requirement 8.5**
-  - [ ] 2.6 Demo: parse each fixture and show the Match_Key of a PermissionRequest and its PostToolUse are equal.
+  - [x] 2.6 Demo: parse each fixture and show the Match_Key of a PermissionRequest and its PostToolUse are equal.
+    - Done 2026-11-30: all 11 fixtures parse for their own Trigger and fail for the other five. `permission-request.json` (no `timeout`), `pre-tool-use-execute-bash.json` and `post-tool-use-execute-bash.json` (`"timeout": null`) share Match_Key `aa4d52b2…a00e0c`; `permission-request-timeout.json` (`timeout: 20000`) gets a different key, as it should.
 
-- [ ] 3. Permission_Broker and Session_Tracker
+- [x] 3. Permission_Broker and Session_Tracker
   - _Depends on: 1_
-  - [ ] 3.1 `src/broker.ts`
+  - [x] 3.1 `src/broker.ts`
     - Methods and rules from the design. `allow` is produced only in `press` with `action: "approve"`.
-    - _Requirements: 6.1 to 6.5, 7.1, 7.2, 8.1, 8.2, 8.4_
-  - [ ] 3.2 Model-based property tests for the broker
+    - _Requirements: 6.1 to 6.6, 7.1 to 7.5, 8.1, 8.2, 8.4, 8.6_
+    - Review follow-up (2026-11-30, user decisions): a permission needs non-blank shown text, listener errors are caught and reported, the deck gets waiting counts (`displayed(s).waiting`, `totalWaiting()`), and a decided or expired call leaves an Answered_Match so its PostToolUse cannot withdraw an identical pending call.
+  - [x] 3.2 Model-based property tests for the broker
     - Property 1: Allow only for the displayed request after an approve press. **Validates: 6.1, 6.2, 6.4**
     - Property 2: At most one decision per request. **Validates: 6.3**
     - Property 8: Withdrawn and expired requests never come back. **Validates: 8.1, 8.2, 8.4**
     - Property 9: Display order is arrival order. **Validates: 6.5**
-  - [ ] 3.3 `src/session-tracker.ts` and Property 10 test: one familiar per session
+    - Property 12: Waiting counts match the pending requests. **Validates: 7.3**
+    - Property 13: An answered call's PostToolUse never withdraws another call. **Validates: 8.1, 8.6**
+  - [x] 3.3 `src/session-tracker.ts` and Property 10 test: one familiar per session
     - **Validates: 9.4, 9.5, 9.7**
-  - [ ] 3.4 Demo: run the broker property tests and show one shrunk counterexample from a deliberately broken `press` (revert the break afterwards).
+  - [x] 3.4 Demo: run the broker property tests and show one shrunk counterexample from a deliberately broken `press` (revert the break afterwards).
+    - Done 2026-11-30: with the Arm_Delay check removed from `press`, Properties 1, 2, 8 and 9 failed after 48 runs (seed 20261204) and shrank in 19 steps to `[submit(sess_a, key a, ttl 1), press(#0, approve)]`, an approve counted right after the submit. After the revert, all broker tests pass.
 
 - [ ] 4. Plugin_Server and discovery
   - _Depends on: 2, 3_
@@ -70,12 +75,14 @@ Builds `packages/bridge` from `requirements.md` and `design.md`. TypeScript, no 
 - [ ] 5. Hook_Command
   - _Depends on: 2, 4_
   - [ ] 5.1 `src/transport.ts` and `src/hook.ts`
-    - Flow from the design. `runHook` takes stdin bytes, Trigger, transport, Discovery_File reader and clock, and returns `{ stdout, stderr, exitCode }`.
-    - _Requirements: 2.4, 4.1 to 4.6, 5.1 to 5.4, 9.1 to 9.3_
+    - Flow from the design. `runHook` takes the `readStdin` result (`bytes` and `truncated`), Trigger, transport, Discovery_File reader and clock, and returns `{ stdout, stderr, exitCode }`.
+    - `truncated === true` is Malformed_Stdin and is checked before parsing, even when the bytes read so far are a valid Hook_Event (review finding, 2026-11-30).
+    - _Requirements: 2.4, 4.1 to 4.6, 5.1 to 5.4, 7.4, 9.1 to 9.3_
   - [ ] 5.2 Property tests for `runHook`
     - Property 3: A timeout or a disconnect yields no allow decision. **Validates: 4.5, 5.1 to 5.4**
     - Property 4: Hook stdout is either valid decision JSON or empty. **Validates: 4.6, 9.1, 9.3**
     - Property 5: Malformed_Stdin results in a pass-through to Kiro's own permission prompt. **Validates: 2.4**
+    - Property 5 must include valid Hook_Event bytes marked `truncated` (a stalled EOF) and a PermissionRequest with blank permission text.
   - [ ] 5.3 `src/bin/hook.ts` and the end-to-end tests
     - Spawn `node src/bin/hook.ts <Trigger>` with a temp Data_Dir against a real server: allow, deny, plugin not running, and a Status_Event. The deadline case is covered by `runHook` with a fake clock in 5.2, so production code has no deadline override.
     - _Requirements: 4.3, 4.4, 5.1, 9.1_

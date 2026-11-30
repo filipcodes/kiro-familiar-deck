@@ -24,6 +24,7 @@ inclusion: always
 
 - fileMatch front matter (`inclusion: fileMatch` with a `fileMatchPattern` string or array) checked against https://kiro.dev/docs/steering/ on 2026-11-29.
 - The PostFileSave saved-path field is undocumented: https://kiro.dev/docs/hooks/ says the hook receives the saved file path on STDIN but names no field (checked 2026-11-29). Captured 2026-11-30: the field is `file_path` (see "Captured Kiro IDE hook payloads").
+- Hook stdin (checked 2026-11-30 against https://kiro.dev/docs/hooks/ and https://kiro.dev/docs/hooks/actions/): a command action "receives session context as JSON on STDIN" and runs in the project root. The docs do not say that Kiro closes stdin after writing, or give a size limit. `timeout` defaults to 60 s, and `0` disables it. So the bridge keeps its own read deadline and size cap, and treats a stalled or oversized stdin as Malformed_Stdin.
 - SubagentStop fields at https://kiro.dev/docs/hooks/types/ (checked 2026-11-29): `hook_event_name`, `cwd`, `session_id`, `agent_id`, `agent_name`, `last_assistant_message`.
 
 ## Toolchain
