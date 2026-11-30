@@ -23,8 +23,7 @@ inclusion: always
 ## Kiro docs checks
 
 - fileMatch front matter (`inclusion: fileMatch` with a `fileMatchPattern` string or array) checked against https://kiro.dev/docs/steering/ on 2026-11-29.
-- The PostFileSave saved-path field is undocumented: https://kiro.dev/docs/hooks/ says the hook receives the saved file path on STDIN but names no field (checked 2026-11-29).
-- Task 3.2 must capture a real PostFileSave event in a Demo_Workspace and record the field name here before implementing.
+- The PostFileSave saved-path field is undocumented: https://kiro.dev/docs/hooks/ says the hook receives the saved file path on STDIN but names no field (checked 2026-11-29). Captured 2026-11-30: the field is `file_path` (see "Captured Kiro IDE hook payloads").
 - SubagentStop fields at https://kiro.dev/docs/hooks/types/ (checked 2026-11-29): `hook_event_name`, `cwd`, `session_id`, `agent_id`, `agent_name`, `last_assistant_message`.
 
 ## Toolchain
@@ -148,6 +147,37 @@ Checked 2026-11-29 against https://kiro.dev/docs/hooks/, https://kiro.dev/docs/h
 - JSON hook files: https://kiro.dev/docs/hooks/ says `matcher` takes a tool selector (tool ID, category tag, `@mcp`, `@<server>` or wildcard) or a regex against the tool ID, so `"write"` is a valid category matcher in `.kiro/hooks/*.json`.
 - Open question: https://kiro.dev/docs/hooks/types/ says the IDE editor checks each entry as a regex against tool IDs, so a plain `write` may also match any tool ID that contains `write`. Whether a JSON file applies the category, the regex or both is not documented, so the guard must ignore tools that are not write tools.
 - Observed, not documented: this agent session's own tool schemas (2026-11-29) include `fs_write` (`path`, `text`), `fs_append` (`path`, `text`) and `str_replace` (`path`, `oldStr`, `newStr`, `replace_all`), and `smart_relocate` and `semantic_rename` also change files. Whether the `write` category covers them and whether hook `tool_input` uses these names is unverified.
+- Captured 2026-11-30 (Kiro IDE): `fs_write` hook `tool_input` is `{ path, text }` with an absolute `path`. `fs_append` and `str_replace` were not exercised, so their hook field names are still unverified.
+
+## Captured Kiro IDE hook payloads (2026-11-30)
+
+Captured with `capture-event.ts` in a Demo_Workspace outside the repo, in two Kiro IDE sessions on 2026-11-30 (47 events, all valid JSON). Observed behavior, not documentation. The capture files stay in the Demo_Workspace.
+
+- Every event has `session_id`, `hook_event_name` and `cwd` (absolute). SessionStart and Stop have nothing else.
+- UserPromptSubmit adds `prompt`.
+- PreToolUse: adds `tool_name` and `tool_input`. Tools seen: `execute_bash` (`command`, `description`, `cwd`, `run_in_background`, `timeout`), `fs_write` (`path`, `text`), `read_file` (`path`, `offset`, `limit`).
+- PostToolUse: the PreToolUse fields plus `tool_response`, a string. For `execute_bash` it reads `Output:\n…\n\nExit Code: <n>`.
+- PostFileSave: adds `file_path` (absolute). It fired for each `fs_write`, between the PreToolUse and the PostToolUse.
+- PermissionRequest example:
+
+```json
+{
+  "session_id": "sess_…",
+  "hook_event_name": "PermissionRequest",
+  "cwd": "<workspace>",
+  "tool_name": "execute_bash",
+  "tool_input": { "command": "cat hello.txt", "description": "…", "cwd": "<workspace>", "run_in_background": false, "timeout": 20000 },
+  "permission": { "capability": "shell", "resource": "cat hello.txt", "command": "cat hello.txt" }
+}
+```
+
+- PermissionRequest fired 58 to 114 ms after the PreToolUse of the same call, and only for `execute_bash`. `fs_write` and `read_file` inside the workspace were allowed without one.
+- PermissionRequest carries no request ID or tool-use ID. To match it with its PostToolUse, use `session_id`, `tool_name` and `tool_input`.
+- `tool_input` in PermissionRequest omits keys whose value is `null`: PreToolUse and PostToolUse send `"timeout": null`, PermissionRequest leaves `timeout` out. A non-null `timeout` appears in all three. Ignore `null`-valued keys when comparing.
+- Two PreToolUse events (`fs_write` and `execute_bash`) arrived in the same millisecond, so one session can have tool calls in flight in parallel.
+- A shell command that hits the tool timeout ends with PostToolUse `tool_response` `…Command timed out after 120000ms\n\nExit Code: -1`. `Exit Code: -1` alone therefore does not mean the user pressed Cancel.
+- SubagentStop: the IDE saved the demo's SubagentStop hook entry with `"trigger": "Stop"`, and its captures are ordinary Stop events. No SubagentStop event was seen in the IDE.
+- Not captured yet: PreCompact, PostCompact, PostTaskExec, a Cancel during a PermissionRequest hook, `fs_append` and `str_replace`.
 
 ## Custom agents
 
