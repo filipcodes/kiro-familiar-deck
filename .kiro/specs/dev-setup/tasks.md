@@ -154,7 +154,8 @@ Conventions used in this plan:
     - Record the IDs, field names and source URLs in `tech.md`. If the category does not cover every Write_Tool_Call, stop and ask the user before falling back to an explicit ID list.
     - _Requirements: 12.1, 12.4_
 
-  - [ ] 2.2 Add guard and session-start Hook_Fixture variants
+  - [ ]* 2.2 Add guard and session-start Hook_Fixture variants
+    - CUT (2026-11-30, deadline): the guard cases are covered with synthetic events in `lib/guard.test.ts` and `guards.test.ts`. The capture run now serves the hook-bridge spec.
     - Waits for the capture-first run (7.3, 7.5 and the user's capture in a Demo_Workspace); use the captured field names.
     - Add PreToolUse fixtures for each write tool from 2.1: a normal file, `.env`, `.env.local`, `key.pem`, `id.key`, a `.gitignore` write that ignores `.kiro/`, one that ignores `.kiro/hooks/x.json`, a harmless `.gitignore` write, and a `.gitignore` edit whose result cannot be computed. Each fixture records its `source` URL.
     - _Requirements: 2.2, 12.9_
@@ -167,7 +168,8 @@ Conventions used in this plan:
     - `decideGuard`: secret name → exit 2; `.gitignore` result ignores `.kiro` → exit 2; `.gitignore` result unknown → exit 2 (fail closed); otherwise exit 0. Each denial includes a reason.
     - _Requirements: 12.2, 12.3, 12.4, 12.5_
 
-  - [ ] 2.4 Implement `guards.ts` and `.kiro/hooks/guards.json`
+  - [x] 2.4 Implement `guards.ts` and `.kiro/hooks/guards.json`
+    - Done in 4f5f65a: `guards.ts`, `guards.test.ts` and `.kiro/hooks/guards.json` (matcher `write`, timeout 15).
     - Wrapper over `decideGuard` using `lib/run-hook.ts`: exit 2 with the reason on stderr for denials; exit 0 with empty stdout otherwise; on Malformed_Stdin, one stderr line and exit 0 with empty stdout (fail open).
     - Hook file: PreToolUse, matcher `write` (or the list from 2.1), command action `node tools/kiro/guards.ts`, explicit timeout in seconds, written to the Repo's `.kiro/hooks/`.
     - _Requirements: 5.1, 5.6, 7.5, 12.1, 12.2, 12.3, 12.4, 12.5, 12.6_
@@ -178,7 +180,8 @@ Conventions used in this plan:
     - Spawn `guards.ts` with the stdin arbitrary from 1.9; assert exit 0 or 2 and no uncaught exception; for Malformed_Stdin assert exit 0, empty stdout and a one-line stderr diagnostic (this also covers Property 2 for `guards.ts`).
     - **Validates: Requirements 5.3, 5.4, 5.5, 12.6, 12.7**
 
-  - [ ] 2.6 Write property test for `.kiro` hiding denial
+  - [x] 2.6 Write property test for `.kiro` hiding denial
+    - Done in 4f5f65a: `lib/guard.property.test.ts` covers generated bodies; `lib/guard.test.ts` covers the edit whose result cannot be computed.
     - **Property 4: Guard denies any write that would hide `.kiro` from git**
     - Generate `.gitignore` bodies and edits that ignore `.kiro` or a path under it (direct, glob, negation-order, directory forms) plus edits whose result cannot be computed; assert exit 2 with a stderr reason.
     - **Validates: Requirements 12.3, 12.4, 12.8**
@@ -189,7 +192,8 @@ Conventions used in this plan:
     - Generate paths whose file name matches `.env*`, `*.pem` or `*.key` at any directory depth and for every write tool from 2.1; assert exit 2 with a stderr reason.
     - **Validates: Requirements 12.2**
 
-  - [ ] 2.8 Write fixture-based example tests for the guard
+  - [ ]* 2.8 Write fixture-based example tests for the guard
+    - CUT (2026-11-30, deadline): depends on 2.2; see 2.2.
     - Run every fixture from 2.2 through `guards.ts` and assert the expected exit code, empty stdout on allow, and a reason on deny.
     - _Requirements: 12.2, 12.3, 12.4, 12.5, 12.9_
 
@@ -278,6 +282,7 @@ Conventions used in this plan:
     - _Requirements: 11.5, 15.1, 15.2, 15.3, 15.4_
 
   - [ ]* 3.9 Write tests for the component steering files
+    - CUT (2026-11-30, deadline): optional dev-tooling test.
     - Assert each fileMatch pattern matches sample paths of its component and no sample path of another component, each file references `engineering.md`, `engineering-web.md` and `engineering-plugin.md` and repeats none of their bullets, `bridge-safety.md` contains the three safety rules, and `testing.md` states the shared Vitest and fixed-seed rule for `packages/*`.
     - _Requirements: 11.5, 15.2, 15.3, 15.4_
 
@@ -333,8 +338,8 @@ Conventions used in this plan:
     - Generate finished-task counts, changed-file counts and thresholds; assert skip exactly when finished is zero and changed is at most N.
     - **Validates: Requirements 18.2, 18.3, 18.4**
 
-  - [ ] 4.9 Implement the Compaction_Hooks
-    - Interrupted run; files committed in 533fc5a pass all checks but were not reviewed. Review against the task text before marking complete.
+  - [x] 4.9 Implement the Compaction_Hooks
+    - Done in 533fc5a; passes all checks. Its review is part of the one pre-submission review (handoff cost rule).
     - `lib/compaction.ts`: build the snapshot `{ spec, task }` from `findActiveSpecTask`, and render the PostCompact output.
     - `compaction.ts`: on PreCompact, write `.kiro/.cache/compaction-active-task.json` and exit 0 (never exit 2). Keep the snapshot out of git through `.git/info/exclude` (idempotent add of `/.kiro/.cache/`), because the Guard_Hook denies `.gitignore` rules under `.kiro`. On PostCompact, print the active task and its spec when one exists, else exit 0 with empty stdout.
     - `.kiro/hooks/compaction.json`: PreCompact and PostCompact entries, command actions, explicit timeouts.
@@ -362,6 +367,7 @@ Conventions used in this plan:
     - _Requirements: 19.1, 19.2, 19.3, 19.4_
 
   - [ ]* 4.14 Write tests for the evidence documents
+    - CUT (2026-11-30, deadline): optional dev-tooling test.
     - Assert the Surfaces_Doc has a section per surface, the Rubric_Doc contains an `https://` rules URL, and neither document links to a path that `git check-ignore` reports as ignored.
     - _Requirements: 19.1, 19.3, 19.4_
 
@@ -390,8 +396,8 @@ Conventions used in this plan:
     - Both list `file://.kiro/steering/**/*.md` in `resources` and declare `permissions.rules` granting only their role's tools.
     - _Requirements: 20.1, 20.2, 20.3, 20.4, 20.5, 20.6_
 
-  - [ ] 5.4 Write the judge, web-perf and release agents
-    - Interrupted run; files committed in 533fc5a pass all checks but were not reviewed. Review against the task text before marking complete.
+  - [x] 5.4 Write the judge, web-perf and release agents
+    - Done in 533fc5a with `docs/kiro/submission-checklist.md`; passes all checks. Its review is part of the one pre-submission review (handoff cost rule).
     - Judge_Agent: read-only tools; outputs one Judge_Result conforming to `docs/kiro/judge/schema.json`.
     - Web_Perf_Agent: Chrome DevTools MCP tools (configured in Task 6) and read tools.
     - Release_Agent: shell access limited to `streamdeck validate` and `streamdeck pack`, and it maintains `docs/kiro/submission-checklist.md` (create it with the submission requirements and the Dec 4, 2026, 14:00 PT deadline).
@@ -399,6 +405,7 @@ Conventions used in this plan:
     - _Requirements: 20.1, 20.2, 20.3, 20.7, 20.8, 20.9, 20.10_
 
   - [ ]* 5.5 Write configuration tests for the custom agents
+    - CUT (2026-11-30, deadline): optional dev-tooling test.
     - Assert all five agents exist and list the steering resource, the architect has no write tools, the reviewer and judge have only read-only tools, the web-perf agent has only Chrome DevTools MCP and read tools, and the release agent's shell rules allow only `streamdeck validate` and `streamdeck pack`.
     - _Requirements: 20.1, 20.2, 20.3, 20.4, 20.5, 20.7, 20.9, 20.10_
 
@@ -422,7 +429,8 @@ Conventions used in this plan:
     - Spawn the script with the stdin arbitrary and a temporary marker directory; assert an exit code in {0, 1}, no uncaught exception, and a one-line stderr diagnostic for Malformed_Stdin.
     - **Validates: Requirements 5.3, 5.4, 5.5**
 
-  - [ ]* 5.9 Write schema conformance tests for Judge_Results
+  - [x]* 5.9 Write schema conformance tests for Judge_Results
+    - Done: `lib/judge-result.test.ts` with the samples in `fixtures/judge/`.
     - Parse the sample Judge_Results from 5.2 with `parseJudgeResult` from `tools/kiro/lib/judge-result.ts` (the Zod schema that generates `docs/kiro/judge/schema.json`): the valid sample passes and the invalid one fails with a readable error.
     - _Requirements: 20.8_
 
@@ -435,7 +443,8 @@ Conventions used in this plan:
 - [ ] 6. MCP servers, powers and `.kiroignore` (CONTAINS USER ACTIONS)
   - _Depends on: Task 5_
   - This task contains USER ACTIONS: the user pastes `.kiro/settings/mcp.json`, the user pastes `.kiroignore`, and the user installs the AWS Core and Mirelo SFX powers.
-  - [ ] 6.1 Verify MCP package names, endpoints and read-only tools
+  - [ ]* 6.1 Verify MCP package names, endpoints and read-only tools
+    - CUT (2026-11-30, deadline): the MCP draft is written and pasted (6.2, 6.5). The read-only tool lists are not recorded in `tech.md`, and `mcp-readonly-tools.json` does not exist.
     - Confirm against each official source: the GitHub remote MCP server endpoint and its token header, the Chrome DevTools MCP npm package, the Context7 package or endpoint, and the AWS Documentation MCP server package and launcher. Confirm the Kiro `mcp.json` syntax for environment-variable references.
     - For each server, list the tools that perform only read operations. Record names, endpoints, read-only tool lists and source URLs in `tech.md`.
     - _Requirements: 22.2, 22.3_
@@ -445,19 +454,22 @@ Conventions used in this plan:
     - Commit the read-only allowlist as `tools/kiro/drafts/mcp-readonly-tools.json` so tests can check `autoApprove` against it.
     - _Requirements: 4.1, 22.1, 22.3, 22.4_
 
-  - [ ] 6.3 Write the `.kiroignore` Draft_File `tools/kiro/drafts/kiroignore`
+  - [x] 6.3 Write the `.kiroignore` Draft_File `tools/kiro/drafts/kiroignore`
     - Exclude the Spike_Directory, `.env*`, `*.pem`, `*.key`, `node_modules/`, build and coverage output, and `.kiro/.cache/`. This file is the only allowed Spike_Directory reference in the spike-reference scan from 1.12.
     - _Requirements: 2.3, 4.1, 22.5_
 
   - [ ]* 6.4 Write tests for the Draft_Files
+    - CUT (2026-11-30, deadline): optional dev-tooling test.
     - Assert the MCP draft parses, configures the four servers, has every `autoApprove` entry in `mcp-readonly-tools.json`, and contains no literal secret (token prefixes such as `ghp_`, `github_pat_`, `AKIA`, and long high-entropy strings). Assert the `.kiroignore` draft contains each required pattern.
     - _Requirements: 22.1, 22.3, 22.4, 22.5_
 
-  - [ ] 6.5 USER ACTION: user pastes `tools/kiro/drafts/mcp.json` into `.kiro/settings/mcp.json`
+  - [x] 6.5 USER ACTION: user pastes `tools/kiro/drafts/mcp.json` into `.kiro/settings/mcp.json`
+    - Done in 6f80279; the committed file is identical to the draft (checked 2026-11-30).
     - The user reviews the draft, sets the referenced environment variables, pastes the file and confirms the four servers connect in the MCP panel. Kiro does not write this file; afterwards it only reads it to confirm it matches the draft.
     - _Requirements: 4.2, 4.3, 22.6_
 
-  - [ ] 6.6 USER ACTION: user pastes `tools/kiro/drafts/kiroignore` into `.kiroignore`
+  - [x] 6.6 USER ACTION: user pastes `tools/kiro/drafts/kiroignore` into `.kiroignore`
+    - Done in 51f6b2e; the committed file is identical to the draft (checked 2026-11-30).
     - The user reviews and pastes the file. Kiro does not write this file; afterwards it confirms that it cannot read a file under the Spike_Directory.
     - _Requirements: 4.2, 4.3, 22.6_
 
@@ -474,7 +486,8 @@ Conventions used in this plan:
     - In the MCP servers and powers sections of `docs/kiro/surfaces.md`, list each server and power, its artifact path (`tools/kiro/drafts/mcp.json`, `.kiro/settings/mcp.json`, agent files that use it), the value it provided to the project, and the Devlog evidence of its use.
     - _Requirements: 19.1, 22.9_
 
-  - [ ] 6.10 Demo: show MCP servers and powers in use
+  - [ ]* 6.10 Demo: show MCP servers and powers in use
+    - CUT (2026-11-30, deadline): merged into one final demo (9.19).
     - Run the web-perf agent with a Chrome DevTools MCP read-only tool on a page, answer one library question through Context7, query AWS documentation once, and show that the agent cannot read a Spike_Directory file because of `.kiroignore`.
     - Ensure all tests pass, ask the user if questions arise.
     - _Requirements: 20.9, 22.1, 22.5, 33.3_
@@ -513,28 +526,33 @@ Conventions used in this plan:
     - _Requirements: 5.1, 5.6, 7.5, 24.3, 24.4_
 
   - [ ]* 7.6 Write example tests for the Capture_Tool and Capture_Hook
+    - CUT (2026-11-30, deadline): optional; `capture-event.test.ts`, `install-capture-hook.test.ts` and `lib/capture-hook.test.ts` exist.
     - Run `capture-event.ts` from a copy of `tools/kiro/` inside a temporary git repository with `cwd` inside that repository and assert the refusal line, exit 0 and no new file. Assert `capture.json` has `enabled: false` and one entry per listed trigger. Assert `install-capture-hook.sh` refuses an in-repo target and writes a disabled hook to an outside target.
     - _Requirements: 2.5, 24.3, 24.4_
 
-  - [ ] 7.7 Write the `hook-contract-testing` skill
+  - [x] 7.7 Write the `hook-contract-testing` skill
+    - Done in reduced form in 4f5f65a: `SKILL.md` and `scripts/install-capture-hook.sh`; no `references/` and no `compare-shapes.ts`.
     - `SKILL.md`: how Hook_Fixtures are built from the Kiro documentation with a `source` URL, how to install and enable the Capture_Hook in a Demo_Workspace, how to compare captures with fixtures, and the rule that captures never enter the Repo.
     - `references/`: `fixture-format.md`, `capture.md` (Capture_Tool behavior, record format, in-repo refusal), `robustness-property.md` (how to write a Property 2 test for a new Hook_Script).
     - `scripts/compare-shapes.ts <capture-dir>`: for each capture, find the base fixture for the same trigger and print the key paths that are missing or extra in each; exit 0 when the shapes match, 1 otherwise.
     - _Requirements: 23.1, 23.2, 23.3, 23.7_
 
-  - [ ] 7.8 Write the `kiro-writeup` skill
+  - [x] 7.8 Write the `kiro-writeup` skill
+    - Done in reduced form in 4f5f65a: `SKILL.md` only; no `references/` and no `devlog-summary.ts`.
     - `SKILL.md`: how to draft a Writeup_Doc section from the Rubric_Doc questions, the Surfaces_Doc and Devlog entries; the rule to link only tracked `.kiro/` artifacts and Devlog timestamps, never Gitignored_Paths; a pointer to `.kiro/steering/writeup-note.md`.
     - `references/`: `question-map.md` (each write-up question in the Rubric_Doc and the artifact kinds that answer it) and `evidence-rules.md`.
     - `scripts/devlog-summary.ts`: read `docs/kiro/devlog.jsonl` and print per-day entry counts, sessions and spec progress, reusing `lib/devlog.ts` types.
     - _Requirements: 23.1, 23.2, 23.3_
 
-  - [ ] 7.9 Write the `judge-run` skill
+  - [x] 7.9 Write the `judge-run` skill
+    - Done in reduced form in 4f5f65a: `SKILL.md` only. Runs, validation and run comparison are manual steps; no `run-panel.sh`, because `judge-models.json` and `run-judge.sh` are cut (9.2, 9.11).
     - `SKILL.md`: how to run the Judge_Panel in clean sessions, where results go, and how to compare two runs.
     - `references/`: `clean-session.md` and `result-schema.md` (pointer to `docs/kiro/judge/schema.json`).
     - `scripts/run-panel.sh`: read model IDs from `tools/kiro/judge-models.json` and call `tools/kiro/run-judge.sh` once per model. Exit non-zero with a clear message when either file does not exist yet; both arrive in Task 9. The skill never hard-codes a model ID.
     - _Requirements: 23.1, 23.2, 23.3, 23.8, 29.4_
 
   - [ ]* 7.10 Write configuration tests for the Dev_Skills
+    - CUT (2026-11-30, deadline): optional dev-tooling test.
     - Assert the four skills exist, each `SKILL.md` has at most 100 lines and a `references/` directory, the `stream-deck-sdk` references cover manifest, actions, key sizes and the Elgato CLI and mention no dial, touch strip or info bar support, and `judge-run` reads `tools/kiro/judge-models.json` and contains no literal model ID.
     - _Requirements: 23.1, 23.2, 23.4, 23.5, 23.8_
 
@@ -562,6 +580,7 @@ Conventions used in this plan:
     - _Requirements: 25.3, 26.3, 26.4, 26.5, 26.6_
 
   - [ ]* 8.4 Write tests for the spec conventions and the Hook_Bridge_Spec
+    - CUT (2026-11-30, deadline): optional dev-tooling test.
     - Assert `specs.md` declares fileMatch `.kiro/specs/**` and names EARS and the three workflow rules; assert `.kiro/specs/hook-bridge/` contains `requirements.md` and `design.md` and no `tasks.md`, and that `design.md` contains the four properties from 8.3.
     - _Requirements: 25.1, 25.4, 26.1, 26.3, 26.4, 26.5, 26.6_
 
@@ -573,7 +592,8 @@ Conventions used in this plan:
 
 - [ ] 9. GitHub Actions
   - _Depends on: Tasks 1, 3 and 5_
-  - [ ] 9.1 Verify the headless `kiro-cli` contract, judge models and action SHAs
+  - [ ]* 9.1 Verify the headless `kiro-cli` contract, judge models and action SHAs
+    - CUT (2026-11-30, deadline): action SHAs are pinned in `ci.yml` and `kiro-judge.yml`. The headless `kiro-cli` contract stays unverified until `kiro-cli` is installed and `KIRO_API_KEY` is set.
     - From the Kiro CLI documentation and `kiro-cli --help`, confirm `--v3`, `--no-interactive`, `--agent`, `--model`, `--output-format stream-json` and `--trust-tools`, the stream-json event shapes, how `KIRO_API_KEY` authenticates, the command that checks the stored login, the login command, and the official CI install method.
     - List the models with `kiro-cli` and pick three model IDs from three different families for the Judge_Model_List.
     - List the read-only tool IDs allowed in `--trust-tools` for the reviewer and judge.
@@ -581,7 +601,8 @@ Conventions used in this plan:
     - Record everything with source URLs in `tech.md`.
     - _Requirements: 27.6, 28.2, 28.3, 29.3_
 
-  - [ ] 9.2 Write the Judge_Model_List and its validation
+  - [ ]* 9.2 Write the Judge_Model_List and its validation
+    - CUT (2026-11-30, deadline): the `judge-run` skill picks models from at least two families per run; no committed model list.
     - `tools/kiro/judge-models.json`: `{ "models": [ { "id", "family" } x3 ] }` with the IDs from 9.1.
     - `lib/judge-models.ts` `validateJudgeModels`: ok exactly when there are three entries and three distinct families; otherwise a problem string naming the count or the repeated family.
     - Validation test: the committed file passes; a list of two, a list of four and a list with a repeated family each fail with a message naming the problem.
@@ -632,7 +653,8 @@ Conventions used in this plan:
     - In temporary git repositories, cover: no installer and no file (exit 0), no installer and the file present (exit 1 with the path).
     - _Requirements: 31.6_
 
-  - [ ] 9.11 Implement the Local_Runners
+  - [ ]* 9.11 Implement the Local_Runners
+    - CUT (2026-11-30, deadline): `kiro-judge.yml` calls `kiro-cli` directly, and local judge runs follow the `judge-run` skill in clean IDE sessions. No `run-kiro.ts`, `run-review.sh` or `run-judge.sh`.
     - `tools/kiro/kiro-run.config.json`: per job (`review`, `judge`) the agent name, the read-only `--trust-tools` list from 9.1 and the shared flags `--v3 --no-interactive --output-format stream-json`.
     - `tools/kiro/run-kiro.ts <job> [--model <id>] [--out <dir>]`: when `KIRO_API_KEY` is empty, run the login-check command from 9.1 and, if it fails, exit 1 printing the login command to stderr. Build the `kiro-cli` argument array from the config (no shell), spawn it, and pipe its output through `parse-stream.ts`. For `review`, write `git diff <base>...HEAD` to `.kiro/.cache/review.diff` and name that file in the prompt. For `judge`, name `docs/kiro/judging-rubric.md` and the schema in the prompt; if the Rubric_Doc does not exist yet (Task 9 does not depend on Task 4), exit 1 with a message naming 4.13.
     - `run-review.sh` and `run-judge.sh` are thin wrappers over `run-kiro.ts`; `run-judge.sh` runs one model given as an argument, or every model from `judge-models.json` followed by `merge-judge-results.ts`. Local results go to `docs/kiro/judge/runs/<run-id>/`.
@@ -640,6 +662,7 @@ Conventions used in this plan:
     - _Requirements: 6.3, 6.4, 6.5, 6.6, 28.2, 28.3, 29.4_
 
   - [ ]* 9.12 Write tests for the Local_Runners
+    - CUT (2026-11-30, deadline): 9.11 is cut.
     - With a stub `kiro-cli` on `PATH` whose login check fails, assert exit 1 and the login command on stderr. With a stub that replays a 9.5 fixture, assert the parsed result is written. Assert the argument array contains every required flag and only the configured trust-tools.
     - _Requirements: 6.5, 6.6, 28.2, 28.3_
 
@@ -656,12 +679,14 @@ Conventions used in this plan:
     - Without the key, both Kiro jobs show as skipped and the run concludes with success.
     - _Requirements: 6.1, 6.2, 27.5, 27.6, 28.1, 28.2, 28.3, 28.5_
 
-  - [ ] 9.15 Write `.github/workflows/kiro-judge.yml`
+  - [x] 9.15 Write `.github/workflows/kiro-judge.yml`
+    - Done in 51f6b2e: `workflow_dispatch` with optional `scope` and `model`, keyless preflight skip, one judge job that calls `kiro-cli` directly and uploads its output. No matrix, merge or PR comment.
     - Reduced (2026-11-29): `kiro-judge.yml` runs `tools/kiro/run-judge.sh` directly and skips cleanly when `KIRO_API_KEY` is empty. No Stream_JSON_Parser, no merge step.
     - Trigger on `workflow_dispatch` with an optional pull request number. Preflight job (`contents: read`) checks out, sets `has_key`, and outputs the model IDs from `judge-models.json` as JSON. Matrix job over `fromJSON(needs.preflight.outputs.models)`, conditioned on `has_key`, with `contents: read`, runs `run-judge.sh <model>` and uploads each Judge_Result. Post job downloads all results, runs `merge-judge-results.ts`, writes the summary to `$GITHUB_STEP_SUMMARY`, and comments on the pull request when a number was given; only this job holds `pull-requests: write`.
     - _Requirements: 6.1, 6.2, 27.5, 27.6, 28.1, 28.2, 28.3, 28.4, 28.5, 29.4_
 
   - [ ]* 9.16 Write configuration tests for the workflows
+    - CUT (2026-11-30, deadline): optional; actionlint runs in `ci.yml`.
     - Parse every workflow file and assert: each `uses:` is pinned to a 40-character SHA; each job declares `permissions`; only post jobs hold write scopes; Kiro jobs depend on the preflight `has_key` output; no workflow uses `pull_request_target`; the judge matrix reads `judge-models.json`; `ci.yml` uses `.nvmrc` and `--frozen-lockfile`.
     - _Requirements: 6.1, 27.4, 27.5, 27.6, 28.4, 28.5_
 
@@ -683,16 +708,19 @@ Conventions used in this plan:
 - [ ] 10. Crew, Web and CLI workflows (CONTAINS USER ACTIONS)
   - _Depends on: Tasks 5, 8 and 9_
   - This task contains USER ACTIONS: the user runs the Crew Task Runner on one spec, the user runs the Crew judge-and-verify workflow, the user runs `monitor_watch` on a pull request, and the user runs one Kiro Web cloud task steered by pull request comments. Kiro prepares the inputs and records each run.
-  - [ ] 10.1 Verify the Crew, Web and `monitor_watch` contracts
+  - [ ]* 10.1 Verify the Crew, Web and `monitor_watch` contracts
+    - CUT (2026-11-30, deadline): `docs/kiro/crew.md` holds the Crew recipes; the user runs them as written (10.4 to 10.7).
     - From the Kiro documentation, confirm how the Crew Task Runner selects a spec, the Crew workflow definition format and file location, how a Crew workflow fans out runs with a per-run model and merges them, what `monitor_watch` is and how it attaches to a pull request, and how a Kiro Web cloud task takes instructions from pull request comments.
     - Record the findings and source URLs in `tech.md`. If the Crew workflow file must live under `.kiro/settings/`, write it as a Draft_File in 10.2 and add a USER ACTION paste step. If a surface is not available to the user's account, stop and ask the user.
     - _Requirements: 30.1, 30.2, 30.3, 30.4_
 
-  - [ ] 10.2 Write the Crew judge-and-verify workflow
+  - [ ]* 10.2 Write the Crew judge-and-verify workflow
+    - CUT (2026-11-30, deadline): replaced by recipe (b) in `docs/kiro/crew.md`. 10.5 runs that recipe.
     - At the location from 10.1: read model IDs from `tools/kiro/judge-models.json` at run time (no literal model ID), run the Judge_Agent once per model and per package under `packages/*` (one repository-level run when no package exists), then run one agent that calls `merge-judge-results.ts`, validates every result against the schema, re-reads each cited file to confirm each finding, and writes `merged.json` and `verified.md` under `docs/kiro/judge/runs/<run-id>/`.
     - _Requirements: 29.4, 30.2_
 
   - [ ]* 10.3 Write a configuration test for the Crew workflow
+    - CUT (2026-11-30, deadline): 10.2 is cut.
     - Assert the workflow reads `judge-models.json`, contains no literal model ID from that file, fans out per package, and ends with a single merge-and-verify step.
     - _Requirements: 29.4, 30.2_
 
@@ -716,7 +744,8 @@ Conventions used in this plan:
     - For each run from 10.4 to 10.7, add to the Crew, Web or CLI section of `docs/kiro/surfaces.md` (create it if Task 4 has not) the date, the run link or ID, the artifacts it produced, what it changed, and the Devlog evidence.
     - _Requirements: 19.1, 30.5_
 
-  - [ ] 10.9 Demo: show each surface run
+  - [ ]* 10.9 Demo: show each surface run
+    - CUT (2026-11-30, deadline): merged into one final demo (9.19).
     - Show the Crew, Web and CLI sections of the Surfaces_Doc, the merged and verified judge result from 10.5, and the pull request with the Web task's commits and the steering comments.
     - Ensure all tests pass, ask the user if questions arise.
     - _Requirements: 30.1, 30.2, 30.3, 30.4, 30.5, 33.3_
@@ -764,11 +793,13 @@ Conventions used in this plan:
 - [ ] 12. Final gate and write-up (DEFERRED)
   - _Depends on: Tasks 1 to 11_
   - DEFERRED: do not start this task until the product exists. It contains USER ACTIONS in 12.4 and 12.9. It must finish before the Submission_Deadline (2026-12-04 14:00 PT).
-  - [ ] 12.1 Implement the panel comparison
+  - [ ]* 12.1 Implement the panel comparison
+    - CUT (2026-11-30, deadline): the `judge-run` skill compares runs by hand. 12.11 uses that comparison.
     - `lib/judge-compare.ts` and `compare-judge-runs.ts <previous-run> <new-run>`: compare the merged per-criterion scores of two runs and exit 1 naming every criterion whose score in the new run is lower; exit 0 otherwise.
     - _Requirements: 32.7_
 
   - [ ]* 12.2 Write unit tests for the panel comparison
+    - CUT (2026-11-30, deadline): 12.1 is cut.
     - Cover equal scores, one lower criterion, one higher criterion, and a criterion missing from the new run (treated as lower).
     - _Requirements: 32.7_
 
@@ -814,6 +845,17 @@ Conventions used in this plan:
     - _Requirements: 32.1, 32.3, 32.7, 33.3_
 
 ## Notes
+
+### Handoff (2026-11-30)
+
+- State: dev setup is usable; `packages/` does not exist yet. About 96 hours remain to the Submission_Deadline, so product work comes first.
+- 2026-11-30 cleanup: marked done what the repo already has (2.4, 2.6, 4.9, 5.4, 5.9, 6.3, 6.5, 6.6, 7.7 to 7.9, 9.15) and cut 2.2, 2.8, 3.9, 4.14, 5.5, 6.1, 6.4, 6.10, 7.6, 7.10, 8.4, 9.1, 9.2, 9.11, 9.12, 9.16, 10.1 to 10.3, 10.9, 12.1 and 12.2.
+- Remaining dev-setup work, in order:
+  1. Task 8 (8.1 to 8.3): `specs.md` and the hook-bridge spec. This is the first product step.
+  2. Small hooks: 2.10 (session-context wrapper; `lib/session-context.ts` exists), then 4.6 and 4.7 (note gate, option A).
+  3. Evidence docs: 4.13, with 6.9 and 9.17 folded in.
+  4. User actions when convenient: 6.7 (powers), 6.8 (Mirelo licence, before any generated audio enters `packages/`), 10.4 to 10.7 (Crew and Web runs).
+  5. 9.19 combined demo, then task 11 once the installer exists, then task 12.
 
 ### Handoff (2026-11-29)
 

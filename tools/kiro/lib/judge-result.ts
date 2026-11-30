@@ -18,10 +18,7 @@ function criterion(name: string): z.ZodNumber {
 /** Judge_Result: the output of one Judge_Agent run (Requirement 20.8). */
 export const JudgeResultSchema = z
   .strictObject({
-    model: z
-      .string()
-      .min(1)
-      .describe("Model id of the Judge_Agent run, as listed in tools/kiro/judge-models.json."),
+    model: z.string().min(1).describe("Model id of the Judge_Agent run."),
     scope: z
       .string()
       .regex(/^(?:repository|packages\/[a-z0-9][a-z0-9-]*)$/u)
