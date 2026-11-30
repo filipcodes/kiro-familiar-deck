@@ -5,3 +5,5 @@ packages:
 # The root prepare script installs the git hooks, so this postinstall stays off.
 allowBuilds:
   simple-git-hooks: false
+  # esbuild's postinstall checks its platform binary (bridge build).
+  esbuild: true

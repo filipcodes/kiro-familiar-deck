@@ -455,7 +455,7 @@ Facts copied from the project's preliminary research (tool pins and lint configu
 
 #### Acceptance Criteria
 
-1. THE Hook_Bridge_Spec SHALL contain `requirements.md` and `design.md` and SHALL contain no `tasks.md`.
+1. THE Hook_Bridge_Spec SHALL contain `requirements.md`, `design.md` and `tasks.md` (amended by user decision, 2026-11-30; originally it excluded `tasks.md`).
 2. THE Hook_Bridge_Spec requirements SHALL be consistent with the verified Kiro IDE hook behavior in `decisions.md`.
 3. THE Hook_Bridge_Spec design SHALL contain the property: a deck press allows only the request that the deck displayed.
 4. THE Hook_Bridge_Spec design SHALL contain the property: a timeout or a disconnect yields no allow decision.
