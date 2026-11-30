@@ -564,17 +564,20 @@ Conventions used in this plan:
 
 - [ ] 8. Spec conventions and first product spec
   - _Depends on: Tasks 3 and 7_
-  - [ ] 8.1 Write `.kiro/steering/specs.md`
+  - [x] 8.1 Write `.kiro/steering/specs.md`
+    - Done 2026-11-30. Adds the user decision that every spec ends with a `tasks.md`.
     - Front matter `inclusion: fileMatch` with pattern `.kiro/specs/**`.
     - Rules: EARS acceptance criteria; one correctness property per permission-safety rule in `decisions.md`; Requirements-First workflow for the bridge, Design-First for the art engine, Bugfix specs for real bugs; the task-plan conventions used in this file (demo step doubles as checkpoint, USER ACTION marking, verify steps recorded in `tech.md`, `vitest --run`, no Spike_Directory input).
     - _Requirements: 25.1, 25.2, 25.3, 25.4_
 
-  - [ ] 8.2 Write the Hook_Bridge_Spec requirements
+  - [x] 8.2 Write the Hook_Bridge_Spec requirements
+    - Done 2026-11-30. User decisions: the captured payload facts in `tech.md` count as verified input; the spec also gets a `tasks.md` (Requirement 26.1 amended); withdrawal uses PostToolUse (and the deadline) only. `.config.kiro` was written by the agent with `workflowType` `requirements-first`; that value is unverified (dev-setup uses `fast-task`).
     - Create `.kiro/specs/hook-bridge/` through Kiro's Requirements-First spec workflow, so its `.config.kiro` records that workflow type. Stop after design; create no `tasks.md`.
     - `requirements.md` in EARS form, built only from `decisions.md` and the public Kiro documentation: PermissionRequest command hook with `timeout: 0`; the decision JSON format; the hook does not fire when permission settings already allow the call; the bridge enforces its own deadline and then passes through (exit 0, no output) so Kiro's prompt appears; Kiro Cancel kills the hook and fires PostToolUse with `Exit Code: -1`, and the bridge withdraws the pending request from the deck; `session_id` and `KIRO_SESSION_ID`; one familiar per session; fallback to Kiro's prompt when the plugin is unreachable; allow only on an explicit deck action; the deck shows what the user approves.
     - _Requirements: 26.1, 26.2_
 
-  - [ ] 8.3 Write the Hook_Bridge_Spec design
+  - [x] 8.3 Write the Hook_Bridge_Spec design
+    - Done 2026-11-30 with 11 correctness properties; (a) to (d) are Properties 1, 3, 4 and 5.
     - `design.md` with the bridge architecture (hook script, local transport to the plugin, deadline timer, withdrawal on PostToolUse `-1`) and a Correctness Properties section containing at least: (a) a deck press allows only the request the deck displayed; (b) a timeout or a disconnect yields no allow decision; (c) hook stdout is either valid decision JSON or empty; (d) Malformed_Stdin results in a pass-through to Kiro's own permission prompt.
     - Map each permission-safety rule in `decisions.md` to at least one property, as `specs.md` requires.
     - _Requirements: 25.3, 26.3, 26.4, 26.5, 26.6_
