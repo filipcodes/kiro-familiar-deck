@@ -1,0 +1,14 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "write-guards",
+      "description": "Blocks writes to .env*, *.pem and *.key files, and .gitignore changes that would hide .kiro/ (any non-fs_write .gitignore edit is blocked). Exit 2 blocks the call; malformed stdin exits 0.",
+      "trigger": "PreToolUse",
+      "matcher": "write",
+      "action": { "type": "command", "command": "node tools/kiro/guards.ts" },
+      "timeout": 15,
+      "enabled": true
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+.kiroween/spike/
+.env*
+*.pem
+*.key
+node_modules/
+dist/
+build/
+coverage/
+.kiro/.cache/

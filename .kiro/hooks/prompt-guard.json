@@ -1,0 +1,13 @@
+{
+  "version": "v1",
+  "hooks": [
+    {
+      "name": "prompt-guard",
+      "description": "Blocks a prompt that contains a secret-looking token (GitHub token, AWS access key ID, private key block) by printing {\"decision\":\"block\"}. Always exits 0.",
+      "trigger": "UserPromptSubmit",
+      "action": { "type": "command", "command": "node tools/kiro/prompt-guard.ts" },
+      "timeout": 10,
+      "enabled": true
+    }
+  ]
+}

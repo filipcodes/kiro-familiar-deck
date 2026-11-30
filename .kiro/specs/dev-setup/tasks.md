@@ -159,7 +159,7 @@ Conventions used in this plan:
     - Add PreToolUse fixtures for each write tool from 2.1: a normal file, `.env`, `.env.local`, `key.pem`, `id.key`, a `.gitignore` write that ignores `.kiro/`, one that ignores `.kiro/hooks/x.json`, a harmless `.gitignore` write, and a `.gitignore` edit whose result cannot be computed. Each fixture records its `source` URL.
     - _Requirements: 2.2, 12.9_
 
-  - [ ] 2.3 Implement `lib/gitignore.ts` and `lib/guard.ts`
+  - [x] 2.3 Implement `lib/gitignore.ts` and `lib/guard.ts`
     - Waits for the capture-first run (7.3, 7.5 and the user's capture in a Demo_Workspace); use the captured field names.
     - `secretBasename(path)`: true for file names matching `.env*`, `*.pem` or `*.key`.
     - `wouldIgnoreKiro(body)`: write the candidate body as the root `.gitignore` of a scratch git repository in the OS temp directory and run `git check-ignore` on `.kiro`, `.kiro/` and representative paths under `.kiro/`.
@@ -440,7 +440,7 @@ Conventions used in this plan:
     - For each server, list the tools that perform only read operations. Record names, endpoints, read-only tool lists and source URLs in `tech.md`.
     - _Requirements: 22.2, 22.3_
 
-  - [ ] 6.2 Write the MCP Draft_File `tools/kiro/drafts/mcp.json`
+  - [x] 6.2 Write the MCP Draft_File `tools/kiro/drafts/mcp.json`
     - Configure the four servers from 6.1. Reference every credential through an environment variable, with zero literal secrets. List in `autoApprove` only tools from the verified read-only lists.
     - Commit the read-only allowlist as `tools/kiro/drafts/mcp-readonly-tools.json` so tests can check `autoApprove` against it.
     - _Requirements: 4.1, 22.1, 22.3, 22.4_
@@ -488,7 +488,7 @@ Conventions used in this plan:
     - Record each fact with its source URL in `tech.md`. If a native key size cannot be verified from Elgato's documentation, stop and ask the user.
     - _Requirements: 23.4, 23.5, 23.6_
 
-  - [ ] 7.2 Write the `stream-deck-sdk` skill
+  - [x] 7.2 Write the `stream-deck-sdk` skill
     - Devices without a documented key size (Stream Deck Mobile, Studio, Virtual Stream Deck, Corsair Galleon 100 SD, original 2017 deck): list as 'not documented; render at 144 px'. Verify Mobile on a real device later.
     - `SKILL.md`: when to use the skill, the keys-only scope rule from `decisions.md`, the rule that art is rendered at each device's native key size and never downscaled from 144 px, and an index of the references and scripts.
     - `references/`: `manifest.md`, `actions.md`, `key-sizes.md` (one row per device with the verified size and source URL from 7.1) and `elgato-cli.md`. Cover keys only: no dials, touch strips, Neo info bars or other screens.

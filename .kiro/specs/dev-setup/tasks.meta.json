@@ -352,6 +352,16 @@
         "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
         "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
         "timestamp": 1795973663737
+      },
+      {
+        "executionId": "0c0f8235-455c-4ea2-a5e7-0f7b12b15f4f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1796072910879
+      },
+      {
+        "executionId": "0c0f8235-455c-4ea2-a5e7-0f7b12b15f4f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1796073815624
       }
     ],
     "2.4 Implement `guards.ts` and `.kiro/hooks/guards.json`": [
@@ -359,6 +369,11 @@
         "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
         "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
         "timestamp": 1795973665275
+      },
+      {
+        "executionId": "0f305b6e-4b1b-41e7-960b-59cc3f0fd9e8",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1796072091852
       }
     ],
     "2.5 Write property test for guard robustness": [
@@ -833,6 +848,21 @@
         "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
         "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
         "timestamp": 1795973715276
+      },
+      {
+        "executionId": "0f305b6e-4b1b-41e7-960b-59cc3f0fd9e8",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1796072091895
+      },
+      {
+        "executionId": "0c0f8235-455c-4ea2-a5e7-0f7b12b15f4f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1796072645373
+      },
+      {
+        "executionId": "0c0f8235-455c-4ea2-a5e7-0f7b12b15f4f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1796072910641
       }
     ],
     "7.3 Implement the Capture_Tool `tools/kiro/capture-event.ts`": [
@@ -912,6 +942,25 @@
         "executionId": "33298f2a-94da-46a8-bb01-231088354c8f",
         "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
         "timestamp": 1795973719427
+      }
+    ],
+    "9.13 Write `.github/workflows/ci.yml`": [
+      {
+        "executionId": "0f305b6e-4b1b-41e7-960b-59cc3f0fd9e8",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1796072091939
+      }
+    ],
+    "6.2 Write the MCP Draft_File `tools/kiro/drafts/mcp.json`": [
+      {
+        "executionId": "0c0f8235-455c-4ea2-a5e7-0f7b12b15f4f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1796072303434
+      },
+      {
+        "executionId": "0c0f8235-455c-4ea2-a5e7-0f7b12b15f4f",
+        "chatSessionId": "sess_0f0f8f91-8eee-4e75-be84-747acb633834",
+        "timestamp": 1796072910703
       }
     ]
   }
